@@ -1,0 +1,91 @@
+/* ==========================================================================
+   Evaluación del Sitio (pages/evaluacion_sitio.html)
+   ========================================================================== */
+
+.evaluacion-ayuda-encabezado {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--aeeh-vino-tint);
+}
+
+.evaluacion-ayuda-encabezado h3 {
+    flex: 0 1 auto;
+    min-width: 0;
+    margin: 0;
+    border: 0;
+    padding: 0;
+    color: var(--aeeh-vino);
+}
+
+.generacion-detalle {
+    display: none;
+}
+
+.imagen-referencia-azotea {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 850px;
+    height: auto;
+    object-fit: contain;
+    margin: 0 auto;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--aeeh-border);
+}
+
+.modal-foto-cubierta {
+    width: min(900px, calc(100vw - 32px));
+    max-width: 900px;
+    max-height: calc(100vh - 32px);
+    margin: auto;
+    padding: 18px;
+    border: 1px solid var(--aeeh-border);
+    border-radius: var(--radius-md);
+    background: var(--aeeh-surface);
+    box-shadow: var(--shadow-lg);
+}
+
+.modal-foto-cubierta::backdrop {
+    background: rgba(31, 31, 31, 0.72);
+}
+
+.modal-foto-cubierta-contenido {
+    display: grid;
+    justify-items: end;
+    gap: 12px;
+    min-width: 0;
+}
+
+.modal-foto-cubierta img {
+    display: block;
+    max-width: 100%;
+    max-height: calc(100vh - 110px);
+    object-fit: contain;
+    justify-self: center;
+    border-radius: var(--radius-sm);
+}
+
+.btn-cerrar-foto {
+    padding: 9px 16px;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: var(--aeeh-vino);
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color var(--transition-fast);
+}
+
+.btn-cerrar-foto:hover {
+    background: var(--aeeh-vino-hover);
+}
+
+@media (max-width: 900px) {
+    .modal-foto-cubierta {
+        padding: 12px;
+    }
+}

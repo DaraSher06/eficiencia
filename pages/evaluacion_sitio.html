@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluación del Sitio - Plataforma Estatal de Eficiencia Energética</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/base.css">
+    <link rel="stylesheet" href="../assets/css/components.css">
+    <link rel="stylesheet" href="../assets/css/pages/evaluacion_sitio.css">
+
+    <script src="../assets/js/core/app_security.js"></script>
+    <script src="../assets/js/core/app_services.js"></script>
+    <script src="../assets/js/core/app_state.js" defer></script>
+    <script src="../assets/js/core/app_ui.js" defer></script>
+    <script src="../assets/js/core/app_buzon.js" defer></script>
+    <script src="../assets/js/core/app_header.js" defer></script>
+</head>
+
+<body>
+
+    <div class="contenedor">
+
+        <header>
+
+            <div class="logos">
+                <img src="../assets/img/logos.png" alt="Logos Institucionales">
+            </div>
+
+            <div class="titulo">Plataforma Estatal de Eficiencia Energética</div>
+
+            <div class="usuario-panel">
+
+                <span id="numeroPagina" class="page-indicator">Página 6 de 8</span>
+
+                <span id="nombreUsuario" class="usuario-nombre">
+
+                Usuario
+
+                </span>
+
+                <button class="btn-salir" onclick="cerrarSesion()">
+
+                    Cerrar sesión
+
+                </button>
+
+            </div>
+
+        </header>
+
+        <div class="principal">
+
+            <div class="fondo">
+                <img src="../assets/img/fondo.png" alt="Fondo">
+            </div>
+
+            <!-- ETAPAS -->
+
+            <div class="etapas">
+
+                <button class="etapa completada" onclick="window.location.href='perfil_usuario.html'">
+                    Perfil del Usuario
+                </button>
+
+                <button class="etapa completada" onclick="window.location.href='datos_generales.html'">
+                    Datos Generales y Técnicos
+                </button>
+
+                <button class="etapa completada" onclick="window.location.href='geolocalizacion.html'">
+                    Geolocalización
+                </button>
+
+                <button class="etapa completada" onclick="window.location.href='sistema_generacion.html'">
+                    Sistema de Generación
+                </button>
+
+                <button class="etapa completada" onclick="window.location.href='servicios_electricos.html'">
+                    Servicios Eléctricos
+                </button>
+
+                <button class="etapa activa" onclick="window.location.href='evaluacion_sitio.html'">
+                    Evaluación del Sitio
+                </button>
+
+                <button class="etapa pendiente" onclick="window.location.href='censo_carga.html'">
+                    Censo de Carga
+                </button>
+
+                <button class="etapa pendiente" onclick="window.location.href='linea_base.html'">
+                    Línea Base
+                </button>
+
+            </div>
+            <div class="formulario">
+
+                <!-- ÁREA DISPONIBLE -->
+
+                <div class="card">
+
+                    <div class="evaluacion-ayuda-encabezado">
+                        <h3>Condiciones del sitio para el sistema de generación</h3>
+                        <button id="ayudaEvaluacionAzoteaBoton" class="sistema-ayuda-boton evaluacion-ayuda-boton" type="button"
+                            data-app-state-ignore-click aria-label="Ayuda general sobre condiciones del sitio" aria-expanded="false"
+                            aria-controls="ayudaEvaluacionAzotea" aria-describedby="ayudaEvaluacionAzotea">?</button>
+                        <div id="ayudaEvaluacionAzotea" class="sistema-ayuda-tooltip" role="tooltip" hidden>
+                            En este apartado se recopila información sobre las características físicas y condiciones del inmueble, así como de sus instalaciones y espacios. Responda cada pregunta de acuerdo con las condiciones actuales del sitio. Cuando se solicite evidencia fotográfica, procure que las imágenes sean claras, estén bien iluminadas y permitan identificar las características del área evaluada.
+                        </div>
+                    </div>
+
+                    <div class="grid">
+
+                        <div class="campo">
+                            <label for="areaTotalAzotea">Área total de azotea (m²)</label>
+                            <input id="areaTotalAzotea" type="number" min="0" step="any">
+                        </div>
+
+                        <div class="campo">
+                            <label for="areaDisponible">Área disponible destinada a la generación (m²)</label>
+                            <input type="number" id="areaDisponible" min="0" step="any">
+                            <small class="app-photo-help">Se registra una sola vez para el inmueble; no implica que cada servicio eléctrico tenga una azotea independiente.</small>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- CARACTERÍSTICAS DEL SITIO -->
+
+                <div class="card">
+
+                    <div class="evaluacion-ayuda-encabezado">
+                        <h3>Características del sitio</h3>
+                        <button id="ayudaEvaluacionCaracteristicasBoton" class="sistema-ayuda-boton evaluacion-ayuda-boton" type="button"
+                            data-app-state-ignore-click aria-label="Ayuda general sobre características del sitio" aria-expanded="false"
+                            aria-controls="ayudaEvaluacionCaracteristicas" aria-describedby="ayudaEvaluacionCaracteristicas">?</button>
+                        <div id="ayudaEvaluacionCaracteristicas" class="sistema-ayuda-tooltip" role="tooltip" hidden>
+                            En este apartado se recopila información sobre las características físicas y condiciones del inmueble, así como de sus instalaciones y espacios. Responda cada pregunta de acuerdo con las condiciones actuales del sitio. Cuando se solicite evidencia fotográfica, procure que las imágenes sean claras, estén bien iluminadas y permitan identificar las características del área evaluada.
+                        </div>
+                    </div>
+
+                    <div class="grid">
+
+                        <div class="campo">
+                            <label for="tipoCubierta">¿Qué tipo de cubierta tiene el inmueble?</label>
+                            <select id="tipoCubierta" class="input-select">
+                                <option value="">Seleccione...</option>
+                                <option value="plana">Plana</option>
+                                <option value="dosAguas">A dos aguas</option>
+                                <option value="tresAguas">A tres aguas</option>
+                                <option value="masDeTresCaidas">Más de tres caídas</option>
+                            </select>
+                            <small id="estadoTipoCubierta" class="app-photo-help" role="status" aria-live="polite"></small>
+                        </div>
+
+                        <div class="campo" id="campoOrientacionCubierta">
+                            <div class="sistema-ayuda-label">
+                                <label for="orientacionPredominante">¿Qué orientación tiene la losa inclinada de mayor superficie?</label>
+                                <button id="ayudaOrientacionCubiertaBoton" class="sistema-ayuda-boton" type="button"
+                                    data-app-state-ignore-click aria-label="Ayuda sobre orientación de la losa inclinada" aria-expanded="false"
+                                    aria-controls="ayudaOrientacionCubierta" aria-describedby="ayudaOrientacionCubierta">?</button>
+                                <div id="ayudaOrientacionCubierta" class="sistema-ayuda-tooltip sistema-ayuda-tooltip--media" role="tooltip" hidden>
+                                    <img src="../assets/img/orientacion_azotea.png" alt="Guía visual de orientación de la losa inclinada con direcciones cardinales">
+                                    <p>
+                                        Seleccione la orientación de la losa inclinada de mayor superficie. La guía muestra direcciones cardinales.
+                                    </p>
+                                </div>
+                            </div>
+                            <select id="orientacionPredominante" class="input-select">
+                                <option value="">Seleccione...</option>
+                                <option>Norte</option>
+                                <option>Sur</option>
+                                <option>Este</option>
+                                <option>Oeste</option>
+                            </select>
+                            <small id="orientacionHistoricaConservada" class="app-photo-help" role="status" aria-live="polite" hidden>
+                                Respuesta histórica conservada: Ninguno.
+                            </small>
+                        </div>
+
+                        <div class="campo">
+                            <label for="tipoAzotea">Material de la azotea</label>
+
+                            <select id="tipoAzotea" class="input-select">
+                                <option value="">Seleccione...</option>
+                                <option>Concreto</option>
+                                <option>Lámina</option>
+                                <option>Teja</option>
+                                <option>Mixta</option>
+                                <option>Otra</option>
+                            </select>
+                        </div>
+
+                        <div class="campo">
+                            <label for="estadoAzotea">Estado de la azotea</label>
+
+                            <select id="estadoAzotea" class="input-select">
+                                <option value="">Seleccione...</option>
+                                <option>Bueno</option>
+                                <option>Regular</option>
+                                <option>Malo</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- CONDICIONES -->
+
+                <div class="card">
+
+                    <div class="evaluacion-ayuda-encabezado">
+                        <h3>Condiciones de instalación</h3>
+                        <button id="ayudaEvaluacionInstalacionBoton" class="sistema-ayuda-boton evaluacion-ayuda-boton" type="button"
+                            data-app-state-ignore-click aria-label="Ayuda general sobre condiciones de instalación" aria-expanded="false"
+                            aria-controls="ayudaEvaluacionInstalacion" aria-describedby="ayudaEvaluacionInstalacion">?</button>
+                        <div id="ayudaEvaluacionInstalacion" class="sistema-ayuda-tooltip" role="tooltip" hidden>
+                            En este apartado se recopila información sobre las características físicas y condiciones del inmueble, así como de sus instalaciones y espacios. Responda cada pregunta de acuerdo con las condiciones actuales del sitio. Cuando se solicite evidencia fotográfica, procure que las imágenes sean claras, estén bien iluminadas y permitan identificar las características del área evaluada.
+                        </div>
+                    </div>
+
+                    <div class="grid">
+
+                        <div class="campo">
+                            <label for="sombraSitio">¿Existen objetos que puedan generar sombra?</label>
+
+                            <select id="sombraSitio" class="input-select">
+                                <option value="">Seleccione...</option>
+                                <option>Sí</option>
+                                <option>No</option>
+                            </select>
+                        </div>
+
+                        <div class="campo" id="detalleSombraSitio" style="display:none;">
+                            <label for="especificacionSombra">Especifique qué objeto genera sombra</label>
+                            <input id="especificacionSombra" type="text" placeholder="Describa el objeto">
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- EVIDENCIA -->
+
+                <div class="card">
+
+                    <div class="evaluacion-ayuda-encabezado">
+                        <h3>Fotografías de referencia de la azotea</h3>
+                        <button id="ayudaEvaluacionFotografiasBoton" class="sistema-ayuda-boton evaluacion-ayuda-boton" type="button"
+                            data-app-state-ignore-click aria-label="Ayuda general sobre fotografías de referencia" aria-expanded="false"
+                            aria-controls="ayudaEvaluacionFotografias" aria-describedby="ayudaEvaluacionFotografias">?</button>
+                        <div id="ayudaEvaluacionFotografias" class="sistema-ayuda-tooltip sistema-ayuda-tooltip--media-wide" role="tooltip" hidden>
+                            <img class="imagen-referencia-azotea" src="../assets/img/referencia_azotea.jpeg" alt="Cuatro ejemplos de orientacion: Sur, Este, Oeste y Norte, con sus brujulas." />
+                        </div>
+                    </div>
+
+                    <p class="app-photo-help">En este apartado se recopilan fotograf&iacute;as de referencia de la azotea del inmueble, con el prop&oacute;sito de identificar su orientaci&oacute;n. Consulte las im&aacute;genes de apoyo para reconocer las orientaciones Norte, Sur, Este y Oeste. Posteriormente, cargue hasta cinco fotograf&iacute;as de la azotea que permitan apreciar sus caracter&iacute;sticas y condiciones.</p>
+
+                    <div class="grid">
+                        <div class="campo">
+                            <label for="fotoAzotea">Agregar hasta cinco fotografías de la azotea</label>
+                            <input id="fotoAzotea" type="file" accept="image/*" multiple data-app-state-file-preview aria-describedby="estadoFotosCubierta" aria-label="Seleccionar hasta cinco fotografías de referencia de la azotea">                        </div>
+                    </div>
+                    <p id="estadoFotosCubierta" class="app-photo-status" role="status" aria-live="polite">No hay fotografías de azotea seleccionadas.</p>
+                    <div id="galeriaFotosCubierta" class="app-photo-grid"></div>
+                    <dialog id="modalFotoCubierta" class="modal-foto-cubierta" aria-label="Vista ampliada de la fotografía de azotea">
+                        <div class="modal-foto-cubierta-contenido">
+                            <button id="cerrarModalFotoCubierta" type="button" class="btn-cerrar-foto">Cerrar imagen ampliada</button>
+                            <img id="imagenAmpliadaCubierta" alt="">
+                        </div>
+                    </dialog>
+
+                </div>
+
+                <!-- BOTONES -->
+
+                <p id="estadoGuardadoEvaluacion" class="app-photo-help" role="status" aria-live="polite">
+                    La evaluación se conserva temporalmente en esta sesión.
+                </p>
+
+                <div class="acciones">
+
+                    <button class="btn" style="background:#616161;color:white;" onclick="regresar()">
+                        Regresar
+                    </button>
+
+                    <button class="btn btn-guardar" onclick="guardar()">
+                        Guardar
+                    </button>
+
+                    <button class="btn btn-continuar" onclick="continuar()">
+                        Guardar y Continuar
+                    </button>
+
+                </div>
+
+            </div>
+        </div>
+
+        <footer>
+
+            <img src="../assets/img/logo_pie.png" alt="Logo Izquierdo" class="footer-logo-izq">
+
+            <img src="../assets/img/pie_dir.png" alt="Logo Derecho" class="footer-logo-der">
+
+        </footer>
+
+    </div>
+
+    <script src="../assets/js/core/app_tooltip.js" defer></script>
+    <script src="../assets/js/evaluacion_sitio.js"></script>
+</body>
+
+</html>

@@ -13,7 +13,7 @@ const {
     createIdentityService,
     createAuthorizationService,
     createBrowserFacade
-} = require("../app_security.js");
+} = require("../assets/js/core/app_security.js");
 
 function createStorage(seed = {}) {
     const values = new Map(Object.entries(seed));
@@ -125,8 +125,8 @@ test("recibos_indexeddb delega identidad y ciclo local de sesión a AEEHSecurity
         console
     });
     const root = path.join(__dirname, "..");
-    vm.runInContext(fs.readFileSync(path.join(root, "app_security.js"), "utf8"), context);
-    vm.runInContext(fs.readFileSync(path.join(root, "recibos_indexeddb.js"), "utf8"), context);
+    vm.runInContext(fs.readFileSync(path.join(root, "assets", "js", "core", "app_security.js"), "utf8"), context);
+    vm.runInContext(fs.readFileSync(path.join(root, "assets", "js", "core", "recibos_indexeddb.js"), "utf8"), context);
 
     browserWindow.AEEHSecurity.beginLocalSession({ userId: "synthetic-user", displayName: "Sintético" });
     const first = browserWindow.AEEHReceipts.startSession();

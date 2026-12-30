@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Generación - Plataforma Estatal de Eficiencia Energética</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/base.css">
+    <link rel="stylesheet" href="../assets/css/components.css">
+    <link rel="stylesheet" href="../assets/css/pages/formularios.css">
+</head>
+
+<body>
+
+    <div class="contenedor">
+
+        <header>
+
+            <div class="logos">
+                <img src="../assets/img/logos.png" alt="Logos Institucionales">
+            </div>
+
+            <div class="titulo">Plataforma Estatal de Eficiencia Energética</div>
+
+            <div class="usuario-panel">
+
+                <span id="numeroPagina" class="page-indicator">Página 4 de 8</span>
+
+                <span id="nombreUsuario" class="usuario-nombre">
+
+                    Usuario
+
+                </span>
+
+                <button class="btn-salir" onclick="cerrarSesion()">
+
+                    Cerrar sesión
+
+                </button>
+
+            </div>
+
+        </header>
+
+        <div class="principal">
+
+            <div class="fondo">
+                <img src="../assets/img/fondo.png" alt="Fondo">
+            </div>
+
+            <!-- ETAPAS -->
+
+            <div class="etapas">
+
+                <button class="etapa completada" onclick="window.location.href='perfil_usuario.html'">
+                    Perfil del Usuario
+                </button>
+
+                <button class="etapa completada" onclick="window.location.href='datos_generales.html'">
+                    Datos Generales y Técnicos
+                </button>
+
+                <button class="etapa completada" onclick="window.location.href='geolocalizacion.html'">
+                    Geolocalización
+                </button>
+
+                <button class="etapa activa" onclick="window.location.href='sistema_generacion.html'">
+                    Sistema de Generación
+                </button>
+
+                <button class="etapa pendiente" onclick="window.location.href='servicios_electricos.html'">
+                    Servicios Eléctricos
+                </button>
+
+                <button class="etapa pendiente" onclick="window.location.href='evaluacion_sitio.html'">
+                    Evaluación del Sitio
+                </button>
+
+                <button class="etapa pendiente" onclick="window.location.href='censo_carga.html'">
+                    Censo de Carga
+                </button>
+
+                <button class="etapa pendiente" onclick="window.location.href='linea_base.html'">
+                    Línea Base
+                </button>
+
+            </div>
+            <div class="formulario">
+
+                <!-- INFORMACIÓN GENERAL -->
+
+                <div class="card">
+
+                    <h3>Información General</h3>
+
+                    <div class="grid">
+
+                        <div class="campo">
+                            <label>¿Cuenta con Sistema de Generación Eléctrica Renovable?</label>
+
+                            <select class="input-select" id="tieneGeneracion" onchange="mostrarGeneracion()">
+
+                                <option value="">Seleccione...</option>
+                                <option value="si">Sí</option>
+                                <option value="no">No</option>
+
+                            </select>
+                            <small id="estadoExistenciaGeneracion" class="app-photo-help" role="status" aria-live="polite"></small>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- CARACTERÍSTICAS -->
+
+                <div class="card generacion-detalle">
+
+                    <h3>Características del Sistema</h3>
+
+                    <div class="grid">
+
+                        <div class="campo">
+                            <label for="tipoSistema">Tipo de Sistema</label>
+
+                            <select class="input-select" id="tipoSistema" onchange="mostrarCaracteristicasSistema()">
+                                <option value="">Seleccione...</option>
+                                <option value="fotovoltaico">Fotovoltaico</option>
+                                <option value="eolico">Eólico</option>
+                                <option value="cogeneracion">Cogeneración</option>
+                                <option value="otro">Otro</option>
+                            </select>
+                            <small id="tipoSistemaValorHistorico" class="app-photo-help" role="status" aria-live="polite" hidden></small>
+                        </div>
+
+                        <div class="campo">
+                            <div class="sistema-ayuda-label">
+                                <label for="capacidadInstalada">Capacidad Instalada (kW)</label>
+                                <button id="ayudaCapacidadInstaladaBoton" class="sistema-ayuda-boton" type="button"
+                                    aria-label="Ayuda sobre capacidad instalada" aria-expanded="false"
+                                    aria-controls="ayudaCapacidadInstalada" aria-describedby="ayudaCapacidadInstalada">
+                                    ?
+                                </button>
+                                <div id="ayudaCapacidadInstalada" class="sistema-ayuda-tooltip" role="tooltip" hidden>
+                                    Registre la capacidad instalada del sistema de generación, expresada en kilovatios (kW).
+                                </div>
+                            </div>
+                            <input id="capacidadInstalada" type="number" min="0" step="any" aria-describedby="ayudaCapacidadInstalada">
+                        </div>
+
+                        <div class="campo">
+                            <label for="fechaInstalacion">Fecha de Instalación</label>
+                            <input id="fechaInstalacion" type="date">
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- CARACTERÍSTICAS ESPECÍFICAS DEL SISTEMA -->
+
+                <div class="card generacion-detalle card-caracteristicas-especificas" id="cardCaracteristicasEspecificas">
+
+                    <h3 id="tituloCaracteristicas">Características específicas</h3>
+
+                    <div class="grid sistema-opcion" data-sistema="fotovoltaico">
+
+                        <div class="campo">
+                            <label for="numeroPaneles">Número de Paneles</label>
+                            <input id="numeroPaneles" type="number" min="0" step="1">
+                        </div>
+
+                        <div class="campo">
+                            <label for="potenciaPanelW">Potencia por Panel (W)</label>
+                            <input id="potenciaPanelW" type="number" min="0" step="any">
+                        </div>
+
+                        <div class="campo">
+                            <label for="numeroInversores">Número de Inversores</label>
+                            <input id="numeroInversores" type="number" min="0" step="1">
+                        </div>
+
+                        <div class="campo">
+                            <label for="capacidadInversores">Capacidad Total de Inversores (kW)</label>
+                            <input id="capacidadInversores" type="number" min="0" step="any">
+                        </div>
+
+                    </div>
+
+                    <div class="grid sistema-opcion" data-sistema="eolico">
+
+                        <div class="campo">
+                            <label for="numeroAerogeneradores">Número de Aerogeneradores</label>
+                            <input id="numeroAerogeneradores" type="number" min="0" step="1">
+                        </div>
+
+                        <div class="campo">
+                            <label for="potenciaAerogenerador">Potencia por Aerogenerador (kW)</label>
+                            <input id="potenciaAerogenerador" type="number" min="0" step="any">
+                        </div>
+
+                        <div class="campo">
+                            <label for="alturaTorre">Altura de Torre (m)</label>
+                            <input id="alturaTorre" type="number" min="0" step="any">
+                        </div>
+
+                    </div>
+
+                    <div class="grid sistema-opcion" data-sistema="cogeneracion">
+
+                        <div class="campo">
+                            <label for="combustibleCogeneracion">Tipo de Combustible</label>
+                            <select id="combustibleCogeneracion" class="input-select">
+                                <option value="">Seleccione...</option>
+                                <option>Gas natural</option>
+                                <option>Biogás</option>
+                                <option>Biomasa</option>
+                                <option>Otro</option>
+                            </select>
+                        </div>
+
+                        <div class="campo">
+                            <label for="potenciaElectrica">Potencia Eléctrica (kW)</label>
+                            <input id="potenciaElectrica" type="number" min="0" step="any">
+                        </div>
+
+                        <div class="campo">
+                            <label for="potenciaTermica">Potencia Térmica (kW)</label>
+                            <input id="potenciaTermica" type="number" min="0" step="any">
+                        </div>
+
+                        <div class="campo">
+                            <label for="tipoMotorTurbina">Tipo de Motor o Turbina</label>
+                            <input id="tipoMotorTurbina" type="text">
+                        </div>
+
+                    </div>
+
+                    <div class="grid sistema-opcion" data-sistema="emergencia">
+
+                        <div class="campo">
+                            <label for="combustibleEmergencia">Tipo de Combustible</label>
+                            <select id="combustibleEmergencia" class="input-select">
+                                <option value="">Seleccione...</option>
+                                <option>Diésel</option>
+                                <option>Gasolina</option>
+                                <option>Gas natural</option>
+                                <option>Otro</option>
+                            </select>
+                        </div>
+
+                        <div class="campo">
+                            <label for="marcaGenerador">Marca</label>
+                            <input id="marcaGenerador" type="text">
+                        </div>
+
+                        <div class="campo">
+                            <label for="modeloGenerador">Modelo</label>
+                            <input id="modeloGenerador" type="text">
+                        </div>
+
+                        <div class="campo">
+                            <label for="capacidadGenerador">Capacidad del Generador (kW)</label>
+                            <input id="capacidadGenerador" type="number" min="0" step="any">
+                        </div>
+
+                    </div>
+
+                    <div class="grid sistema-opcion" data-sistema="otro">
+
+                        <div class="campo">
+                            <label for="otroTipoSistema">Especifique el tipo de sistema</label>
+                            <input id="otroTipoSistema" type="text">
+                        </div>
+
+                        <div class="campo">
+                            <label for="descripcionOtroSistema">Descripción de características</label>
+                            <input id="descripcionOtroSistema" type="text">
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- OPERACIÓN -->
+
+                <div class="card generacion-detalle">
+
+                    <h3>Estado actual del sistema</h3>
+
+                    <div class="grid">
+
+                        <div class="campo">
+                            <label for="sistemaEnOperacion">¿El sistema está en funcionamiento?</label>
+
+                            <select id="sistemaEnOperacion" class="input-select">
+
+                                <option value="">Seleccione...</option>
+                                <option>Sí</option>
+                                <option>No</option>
+
+                            </select>
+                        </div>
+
+                        <div class="campo">
+                            <div class="sistema-ayuda-label">
+                                <label for="esquemaOperacion">Modalidad de conexión</label>
+                                <button id="ayudaEsquemaOperacionBoton" class="sistema-ayuda-boton" type="button"
+                                    aria-label="Ayuda sobre modalidad de conexión" aria-expanded="false"
+                                    aria-controls="ayudaEsquemaOperacion" aria-describedby="ayudaEsquemaOperacion">
+                                    ?
+                                </button>
+                                <div id="ayudaEsquemaOperacion" class="sistema-ayuda-tooltip" role="tooltip" hidden>
+                                    Seleccione la opción que describa la modalidad de conexión: Interconectado a la Red (On-Grid), Sistema Aislado (Off-Grid), Sistema Híbrido o Se desconoce.
+                                </div>
+                            </div>
+
+                            <select id="esquemaOperacion" class="input-select" aria-describedby="ayudaEsquemaOperacion">
+                                <option value="">Seleccione...</option>
+                                <option>Interconectado a la Red (On-Grid)</option>
+                                <option>Sistema Aislado (Off-Grid)</option>
+                                <option>Sistema Híbrido</option>
+                                <option>Se desconoce</option>
+                            </select>
+                            <small id="esquemaOperacionValorHistorico" class="app-photo-help" role="status" aria-live="polite" hidden></small>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- BOTONES -->
+
+                <p id="estadoGuardadoGeneracion" class="app-photo-help" role="status" aria-live="polite">
+                    La información se conserva temporalmente para este usuario en esta sesión.
+                </p>
+
+                <div class="acciones">
+
+                    <button class="btn" style="background:#616161;color:white;" onclick="regresar()">
+                        Regresar
+                    </button>
+
+                    <button class="btn btn-guardar" onclick="guardar()">
+                        Guardar
+                    </button>
+
+                    <button class="btn btn-continuar" onclick="continuar()">
+                        Guardar y Continuar
+                    </button>
+
+                </div>
+
+            </div>
+        </div>
+
+        <footer>
+
+            <img src="../assets/img/logo_pie.png" alt="Logo Izquierdo" class="footer-logo-izq">
+
+            <img src="../assets/img/pie_dir.png" alt="Logo Derecho" class="footer-logo-der">
+
+        </footer>
+
+    </div>
+
+    <script src="../assets/js/core/app_security.js"></script>
+    <script src="../assets/js/core/app_services.js"></script>
+    <script src="../assets/js/core/app_state.js" defer></script>
+    <script src="../assets/js/core/app_ui.js" defer></script>
+    <script src="../assets/js/core/app_buzon.js" defer></script>
+    <script src="../assets/js/core/app_header.js" defer></script>
+    <script src="../assets/js/core/app_tooltip.js" defer></script>
+    <script src="../assets/js/sistema_generacion.js" defer></script>
+</body>
+
+</html>

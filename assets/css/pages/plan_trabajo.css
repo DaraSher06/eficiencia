@@ -1,0 +1,34 @@
+/* ==========================================================================
+   Plan Anual de Trabajo (pages/plan_trabajo.html)
+   ========================================================================== */
+
+.generacion-detalle {
+    display: none;
+}
+
+.tabla-plan {
+    margin-top: 14px;
+}
+
+.tabla-plan th {
+    text-align: center;
+}
+
+.estado-borrador {
+    color: #F57C00;
+    font-weight: 700;
+}
+
+.estado-aprobado {
+    color: var(--aeeh-verde);
+    font-weight: 700;
+}
+
+.estado-revision {
+    color: var(--aeeh-azul);
+    font-weight: 700;
+}
+
+.plan-observaciones-textarea {
+    min-height: 140px !important;
+}

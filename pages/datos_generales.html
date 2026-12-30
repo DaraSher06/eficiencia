@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Datos Generales e Información Técnica - Plataforma Estatal de Eficiencia Energética</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/base.css">
+    <link rel="stylesheet" href="../assets/css/components.css">
+    <link rel="stylesheet" href="../assets/css/pages/formularios.css">
+</head>
+
+<body>
+
+    <div class="contenedor">
+
+        <header>
+
+            <div class="logos">
+                <img src="../assets/img/logos.png" alt="Logos Institucionales">
+            </div>
+
+            <div class="titulo">Plataforma Estatal de Eficiencia Energética</div>
+
+            <div class="usuario-panel">
+
+                <span id="numeroPagina" class="page-indicator">Página 2 de 8</span>
+
+                <span id="nombreUsuario" class="usuario-nombre">
+
+                Usuario
+
+                </span>
+
+                <button class="btn-salir" onclick="cerrarSesion()">
+
+                    Cerrar sesión
+
+                </button>
+
+            </div>
+
+        </header>
+
+        <div class="principal">
+
+            <div class="fondo">
+                <img src="../assets/img/fondo.png" alt="Fondo">
+            </div>
+
+            <!-- ETAPAS -->
+
+            <div class="etapas">
+
+                <button class="etapa completada" onclick="window.location.href='perfil_usuario.html'">
+                    Perfil del Usuario
+                </button>
+
+                <button class="etapa activa" onclick="window.location.href='datos_generales.html'">
+                    Datos Generales y Técnicos
+                </button>
+
+                <button class="etapa pendiente" onclick="window.location.href='geolocalizacion.html'">
+                    Geolocalización
+                </button>
+
+                <button class="etapa pendiente" onclick="window.location.href='sistema_generacion.html'">
+                    Sistema de Generación
+                </button>
+
+                <button class="etapa pendiente" onclick="window.location.href='servicios_electricos.html'">
+                    Servicios Eléctricos
+                </button>
+
+                <button class="etapa pendiente" onclick="window.location.href='evaluacion_sitio.html'">
+                    Evaluación del Sitio
+                </button>
+
+                <button class="etapa pendiente" onclick="window.location.href='censo_carga.html'">
+                    Censo de Carga
+                </button>
+
+                <button class="etapa pendiente" onclick="window.location.href='linea_base.html'">
+                    Línea Base
+                </button>
+
+            </div>
+
+            <div class="formulario">
+
+                <!-- DEPENDENCIA / INMUEBLE -->
+
+                <div class="card">
+
+                    <h3>Dependencia / Inmueble</h3>
+
+                    <div class="grid">
+
+                        <div class="campo">
+                            <label for="dependencia">Dependencia / Inmueble</label>
+                            <input id="dependencia" type="text">
+                        </div>
+
+                        <div class="campo">
+                            <div class="tipo-inmueble-label">
+                                <label for="numeroEdificios">Número de edificios</label>
+                                <button id="ayudaNumeroEdificiosBoton" class="tipo-inmueble-ayuda-boton" type="button"
+                                    aria-label="Ayuda sobre número de edificios" aria-expanded="false"
+                                    aria-controls="ayudaNumeroEdificios" aria-describedby="ayudaNumeroEdificios">
+                                    ?
+                                </button>
+                                <div id="ayudaNumeroEdificios" class="tipo-inmueble-tooltip" role="tooltip" hidden>
+                                    <span>Indique la cantidad de edificios para habilitar sus características y ocupación.</span>
+                                </div>
+                            </div>
+                            <input id="numeroEdificios" type="number" min="1" max="50" placeholder="Ejemplo: 1" aria-describedby="ayudaNumeroEdificios">
+                        </div>
+
+                        <div class="campo">
+                            <label for="calleNumero">Calle y número</label>
+                            <input id="calleNumero" type="text" autocomplete="address-line1">
+                        </div>
+
+                        <div class="campo">
+                            <label for="colonia">Colonia</label>
+                            <input id="colonia" type="text" autocomplete="address-line2">
+                        </div>
+
+                        <div class="campo">
+                            <label for="codigoPostal">Código postal</label>
+                            <input id="codigoPostal" type="text" inputmode="numeric" autocomplete="postal-code">
+                        </div>
+
+                        <div class="campo">
+                            <label for="municipioDatosGenerales">Municipio</label>
+                            <input id="municipioDatosGenerales" type="text" autocomplete="address-level2">
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- CARACTERÍSTICAS DEL INMUEBLE -->
+
+                <div class="card">
+
+                    <h3>Características del inmueble</h3>
+
+                    <div class="grid">
+
+                        <div class="campo">
+                            <div class="tipo-inmueble-label">
+                                <label for="tipoInmueble">Tipo de inmueble</label>
+                                <button id="ayudaTipoInmuebleBoton" class="tipo-inmueble-ayuda-boton" type="button"
+                                    aria-label="Ayuda sobre tipo de inmueble" aria-expanded="false"
+                                    aria-controls="ayudaTipoInmueble" aria-describedby="ayudaTipoInmueble">
+                                    ?
+                                </button>
+                                <div id="ayudaTipoInmueble" class="tipo-inmueble-tooltip" role="tooltip" hidden>
+                                    <span>Seleccione la categoría que mejor describa el inmueble evaluado, considerando su uso o función principal. Si ninguna corresponde, seleccione «Otro».</span>
+                                    <a id="manualTipoInmueble" class="tipo-inmueble-manual" hidden>Consultar manual de usuario</a>
+                                </div>
+                            </div>
+
+                            <select id="tipoInmueble" class="input-select" aria-describedby="ayudaTipoInmueble">
+                                <option value="">Seleccione...</option>
+                                <option>Oficina Administrativa</option>
+                                <option>Centro Educativo</option>
+                                <option>Hospital</option>
+                                <option>Centro Cultural</option>
+                                <option>Instalación Deportiva</option>
+                                <option>Seguridad pública</option>
+                                <option>Protección civil</option>
+                                <option>Otro</option>
+                            </select>
+
+                        </div>
+
+                        <div class="campo">
+                            <label for="anioConstruccion">Año de construcción</label>
+                            <input id="anioConstruccion" type="number">
+                            <small id="notaAntiguedad" class="app-photo-help" role="status" aria-live="polite" hidden>
+                                Por la antigüedad capturada, conviene considerar el análisis de la instalación eléctrica.
+                            </small>
+                        </div>
+
+                        <div class="campo">
+                            <label for="superficieConstruida">Superficie construida (m²)</label>
+                            <input id="superficieConstruida" type="number">
+                            <small class="app-photo-help">Este dato permitirá calcular el consumo específico cuando estén disponibles los consumos energéticos reales.</small>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- SECCIONES DINÁMICAS POR NÚMERO DE EDIFICIO (CARACTERÍSTICAS Y OCUPACIÓN) -->
+
+                <div id="contenedorEdificiosTecnica" aria-live="polite"></div>
+
+                <!-- EQUIPAMIENTO Y SERVICIOS -->
+
+                <div class="card equipamiento">
+
+                    <h3>Equipamiento y Servicios</h3>
+
+                    <div class="grid">
+
+                        <div class="campo">
+                            <label for="cuentaAireAcondicionado">Cuenta con Aire Acondicionado</label>
+                            <select id="cuentaAireAcondicionado" class="input-select">
+                                <option value="">Seleccione...</option>
+                                <option>Sí</option>
+                                <option>No</option>
+                            </select>
+                        </div>
+
+                        <div class="campo">
+                            <label for="cuentaBombeo">Cuenta con Sistema de Bombeo</label>
+                            <select id="cuentaBombeo" class="input-select">
+                                <option value="">Seleccione...</option>
+                                <option>Sí</option>
+                                <option>No</option>
+                            </select>
+                        </div>
+
+                        <div class="campo">
+                            <label for="cuentaElevadores">Cuenta con Elevadores</label>
+                            <select id="cuentaElevadores" class="input-select">
+                                <option value="">Seleccione...</option>
+                                <option>Sí</option>
+                                <option>No</option>
+                            </select>
+                        </div>
+
+                        <div class="campo">
+                            <label for="cuentaAlumbradoExterior">Cuenta con Alumbrado Exterior</label>
+                            <select id="cuentaAlumbradoExterior" class="input-select">
+                                <option value="">Seleccione...</option>
+                                <option>Sí</option>
+                                <option>No</option>
+                            </select>
+                        </div>
+
+                        <div class="campo">
+                            <label for="cuentaPlantaEmergencia">Cuenta con Planta de Emergencia</label>
+                            <select id="cuentaPlantaEmergencia" class="input-select">
+                                <option value="">Seleccione...</option>
+                                <option>Sí</option>
+                                <option>No</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <input id="direccionDependencia" type="text" hidden>
+
+                <div class="card">
+                    <h3>Fotografías generales del inmueble</h3>
+                    <p class="app-photo-help">Seleccione fotografías del inmueble o dependencia evaluado y de sus instalaciones pertinentes; evite imágenes ajenas. Las vistas previas se conservan en el almacenamiento de sesión (sessionStorage) durante esta sesión y no se envían a un servidor.</p>
+                    <div class="campo app-photo-picker">
+                        <label for="fotografiasInmueble">Seleccionar fotografías</label>
+                        <input id="fotografiasInmueble" type="file" accept="image/*" multiple data-app-state-file-preview aria-describedby="estadoFotografias" aria-label="Seleccionar hasta ocho fotografías generales del inmueble">
+                    </div>
+                    <p id="estadoFotografias" class="app-photo-status" role="status" aria-live="polite">No hay fotografías seleccionadas.</p>
+                    <div id="vistaPreviaFotografias" class="app-photo-grid"></div>
+                </div>
+
+                <!-- CONTROL -->
+
+                <!-- Se conserva como dato de control; su separación por perfil depende de una futura definición de roles y permisos. -->
+
+                <div class="card control">
+
+                    <h3>Información de Control</h3>
+
+                    <div class="grid">
+
+                        <div class="campo">
+                            <label>Programa Asignado</label>
+                            <input type="text" value="Edificios Públicos Estatales" readonly class="readonly">
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- BOTONES -->
+
+                <p id="estadoGuardadoDatosGenerales" class="app-save-status" role="status" aria-live="polite"></p>
+
+                <div class="acciones">
+
+                    <button class="btn" style="background:#616161;color:white;" onclick="regresar()">
+                        Regresar
+                    </button>
+
+                    <button class="btn btn-guardar" onclick="guardar()">
+                        Guardar
+                    </button>
+
+                    <button class="btn btn-continuar" onclick="continuar()">
+                        Guardar y Continuar
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <footer>
+
+            <img src="../assets/img/logo_pie.png" alt="Logo Izquierdo" class="footer-logo-izq">
+
+            <img src="../assets/img/pie_dir.png" alt="Logo Derecho" class="footer-logo-der">
+
+        </footer>
+
+    </div>
+    <script src="../assets/js/core/app_security.js"></script>
+    <script src="../assets/js/core/app_services.js"></script>
+    <script src="../assets/js/core/app_state.js" defer></script>
+    <script src="../assets/js/core/app_ui.js" defer></script>
+    <script src="../assets/js/core/app_buzon.js" defer></script>
+    <script src="../assets/js/core/app_header.js" defer></script>
+    <script src="../assets/js/core/app_tooltip.js" defer></script>
+    <script src="../assets/js/datos_generales.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Línea Base Energética - Plataforma Estatal de Eficiencia Energética</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/base.css">
+    <link rel="stylesheet" href="../assets/css/components.css">
+    <link rel="stylesheet" href="../assets/css/pages/linea_base.css">
+</head>
+
+<body>
+
+    <div class="contenedor">
+
+        <header>
+
+            <div class="logos">
+                <img src="../assets/img/logos.png" alt="Logos Institucionales">
+            </div>
+
+            <div class="titulo">Plataforma Estatal de Eficiencia Energética</div>
+
+            <div class="usuario-panel">
+
+                <span id="numeroPagina" class="page-indicator">Página 8 de 8</span>
+
+                <span id="nombreUsuario" class="usuario-nombre">
+
+                    Usuario
+
+                </span>
+
+                <button class="btn-salir" onclick="cerrarSesion()">
+
+                    Cerrar sesión
+
+                </button>
+
+            </div>
+
+        </header>
+
+        <div class="principal">
+
+            <div class="fondo">
+                <img src="../assets/img/fondo.png" alt="Fondo">
+            </div>
+
+            <!-- ETAPAS -->
+
+            <div class="etapas">
+
+                <button class="etapa completada" onclick="window.location.href='perfil_usuario.html'">
+                    Perfil del Usuario
+                </button>
+
+                <button class="etapa completada" onclick="window.location.href='datos_generales.html'">
+                    Datos Generales y Técnicos
+                </button>
+
+                <button class="etapa completada" onclick="window.location.href='geolocalizacion.html'">
+                    Geolocalización
+                </button>
+
+                <button class="etapa completada" onclick="window.location.href='sistema_generacion.html'">
+                    Sistema de Generación
+                </button>
+
+                <button class="etapa completada" onclick="window.location.href='servicios_electricos.html'">
+                    Servicios Eléctricos
+                </button>
+
+                <button class="etapa completada" onclick="window.location.href='evaluacion_sitio.html'">
+                    Evaluación del Sitio
+                </button>
+
+                <button class="etapa completada" onclick="window.location.href='censo_carga.html'">
+                    Censo de Carga
+                </button>
+
+                <button class="etapa activa" onclick="window.location.href='linea_base.html'">
+                    Línea Base
+                </button>
+
+            </div>
+            <div class="formulario">
+
+                <!-- RESUMEN ENERGÉTICO -->
+
+                <div class="card">
+
+                    <h3>Resumen Energético</h3>
+
+                    <p id="resumenEstadoServicios" class="resumen-servicios-estado"></p>
+                    <div id="resumenEnergeticoServicios" class="resumen-servicios"></div>
+
+                </div>
+
+                <div class="card">
+                    <div class="campo graficas-servicio-selector">
+                        <label for="servicioGraficas">Servicio eléctrico para consultar</label>
+                        <select id="servicioGraficas" class="input-select" aria-describedby="estadoGraficasServicio"></select>
+                    </div>
+                    <p id="estadoGraficasServicio" class="app-photo-help" role="status" aria-live="polite">
+                        Las visualizaciones se presentan por servicio; no consolidan periodos o censos distintos.
+                    </p>
+                </div>
+
+                <!-- COMPORTAMIENTO DEL CONSUMO FACTURADO -->
+
+                <div class="card">
+
+                    <h3>Comportamiento histórico del consumo eléctrico</h3>
+
+                    <p id="estadoGraficaConsumo" class="app-photo-help" role="status" aria-live="polite">
+                        Sin información de consumo capturada.
+                    </p>
+
+                    <div id="graficaConsumoContenedor">
+                        <canvas id="graficaConsumo"></canvas>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Comportamiento histórico de la facturación</h3>
+                    <p id="estadoGraficaFacturacion" class="app-photo-help" role="status" aria-live="polite">
+                        Sin importes de facturación capturados.
+                    </p>
+                    <div id="graficaFacturacionContenedor" class="grafica-linea-base-contenedor" hidden>
+                        <canvas id="graficaFacturacion"></canvas>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Distribución estimada del consumo anual por categoría</h3>
+                    <p id="estadoGraficaCenso" class="app-photo-help" role="status" aria-live="polite">
+                        La distribución requiere las ocho categorías revisadas y un consumo total mayor que cero.
+                    </p>
+                    <div id="graficaCensoContenedor" class="grafica-linea-base-contenedor grafica-censo-layout" hidden>
+                        <div class="grafica-censo-chart">
+                            <canvas id="graficaCensoCategorias" role="img" aria-label="Distribución estimada del consumo anual por categoría"></canvas>
+                        </div>
+                        <ul id="leyendaCensoCategorias" class="grafica-censo-leyenda" aria-label="Consumo anual estimado por categoría"></ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Censo de Carga por servicio eléctrico</h3>
+                    <p id="estadoResumenCenso" class="app-photo-help" role="status" aria-live="polite"></p>
+                    <div id="resumenCensoServicios" class="grid"></div>
+                </div>
+
+                <!-- DIAGNÓSTICO -->
+
+                <div class="card">
+
+                    <h3>Diagnóstico inicial</h3>
+
+                    <p id="diagnosticoInicial" class="app-photo-help" role="status" aria-live="polite">
+                        Diagnóstico pendiente de contar con información suficiente.
+                    </p>
+                    <textarea id="detallePendienteDiagnostico" readonly style="
+            width:100%;
+            min-height:180px;
+            padding:15px;
+            border:1px solid #ccc;
+            border-radius:4px;
+                resize:none;">Sin información suficiente para un diagnóstico sustentado.</textarea>
+
+                </div>
+
+                <!-- ESTADO -->
+
+                <div class="card">
+
+                    <h3>Estado de la línea base</h3>
+
+                    <div style="
+            text-align:center;
+            font-size:18px;
+            font-weight:bold;
+            color:#2E7D32;
+        ">
+                        <span id="estadoLineaBase">Sin información de consumo capturada.</span>
+                    </div>
+
+                </div>
+
+                <!-- BOTONES -->
+
+                <p id="estadoGuardadoLineaBase" class="app-photo-help" role="status" aria-live="polite">
+                    Esta línea base es una vista de captura local; no representa una validación de expediente.
+                </p>
+
+                <div class="acciones">
+
+                    <button class="btn" style="background:#616161;color:white;" onclick="regresar()">
+                        Regresar
+                    </button>
+
+                    <button class="btn btn-guardar" onclick="guardar()">
+                        Guardar
+                    </button>
+
+                    <button class="btn btn-accion-secundaria" onclick="irAPlanTrabajo()">
+                        Plan de Trabajo
+                    </button>
+
+                    <button class="btn btn-continuar" onclick="finalizar()">
+                        Finalizar
+                    </button>
+
+                </div>
+
+            </div>
+        </div>
+
+        <footer>
+
+            <img src="../assets/img/logo_pie.png" alt="Logo Izquierdo" class="footer-logo-izq">
+
+            <img src="../assets/img/pie_dir.png" alt="Logo Derecho" class="footer-logo-der">
+
+        </footer>
+
+    </div>
+
+    <script src="../assets/js/core/app_security.js"></script>
+    <script src="../assets/js/core/app_services.js"></script>
+    <script src="../assets/js/core/app_state.js" defer></script>
+    <script src="../assets/js/core/app_ui.js" defer></script>
+    <script src="../assets/js/core/app_buzon.js" defer></script>
+    <script src="../assets/js/core/app_header.js" defer></script>
+    <script src="../assets/js/energia/consumo_anual.js" defer></script>
+    <script src="../assets/js/censo/censo_calculos.js" defer></script>
+    <script src="../assets/js/energia/linea_base_datos.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+    <script src="../assets/js/linea_base.js"></script>
+</body>
+
+</html>

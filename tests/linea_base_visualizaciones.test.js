@@ -2,9 +2,9 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const receiptData = require("../linea_base_datos.js");
-const censusCalculations = require("../censo_calculos.js");
-const annualEnergy = require("../consumo_anual.js");
+const receiptData = require("../assets/js/energia/linea_base_datos.js");
+const censusCalculations = require("../assets/js/censo/censo_calculos.js");
+const annualEnergy = require("../assets/js/energia/consumo_anual.js");
 const root = path.resolve(__dirname, "..");
 
 function receipt(serviceId, periodo, fields = {}) {
@@ -301,11 +301,11 @@ test("los cálculos por categoría reutilizan las fórmulas usadas por Censo", (
 });
 
 test("los campos capturados en Servicios Eléctricos coinciden con la recuperación de Línea Base", () => {
-    const serviceHtml = fs.readFileSync(path.join(root, "servicios_electricos.html"), "utf8");
-    const baselineHtml = fs.readFileSync(path.join(root, "linea_base.html"), "utf8");
+    const serviceHtml = fs.readFileSync(path.join(root, "pages", "servicios_electricos.html"), "utf8");
+    const baselineHtml = fs.readFileSync(path.join(root, "pages", "linea_base.html"), "utf8");
     for (const field of ["fechaInicio", "fechaFin", "periodo", "consumo", "factura"]) {
         assert.ok(serviceHtml.includes(`id=\"${field}_\${servicioIndex}_\${numeroPeriodo}\"`), `${field} existe en el generador de filas`);
         assert.ok(baselineHtml.includes(`servicios[\`${field}_\${servicio}_\${periodo}\`]`), `${field} se recupera en Línea Base`);
     }
-    assert.match(fs.readFileSync(path.join(root, "app_state.js"), "utf8"), /function getModuleFields\(modulePage/);
+    assert.match(fs.readFileSync(path.join(root, "assets", "js", "core", "app_state.js"), "utf8"), /function getModuleFields\(modulePage/);
 });

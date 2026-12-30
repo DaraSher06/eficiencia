@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seguimiento Ejecutivo - Plataforma Estatal de Eficiencia Energética</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/base.css">
+    <link rel="stylesheet" href="../assets/css/components.css">
+    <link rel="stylesheet" href="../assets/css/pages/seguimiento.css">
+</head>
+
+<body>
+    <div class="contenedor">
+        <header>
+            <div class="logos"><img src="../assets/img/logos.png" alt="Logos Institucionales"></div>
+            <div class="titulo">Plataforma Estatal de Eficiencia Energética</div>
+            <div class="usuario-panel">
+                <span id="nombreUsuario" class="usuario-nombre">Usuario</span>
+                <button class="btn-salir" onclick="cerrar_sesion()">Cerrar sesión</button>
+            </div>
+        </header>
+
+        <div class="principal">
+            <div class="fondo"><img src="../assets/img/fondo.png" alt="Fondo"></div>
+            <div class="seguimiento-grid">
+                <aside class="sidebar-unico" aria-label="Menú de seguimiento ejecutivo">
+                    <a href="resumen_inmueble.html" class="btn-volver-resumen">← Resumen del Inmueble</a>
+                    <div class="nav-grupo-titulo">Proceso Energético</div>
+                    <div class="nav-lista">
+                        <button type="button" class="menu-item" onclick="mostrar_vista('estadisticos', this)">Estadísticos</button>
+                        <button type="button" class="menu-item" onclick="mostrar_vista('areas', this)">Áreas de Oportunidad</button>
+                        <button type="button" class="menu-item" onclick="mostrar_vista('estrategias', this)">Estrategias</button>
+                        <button type="button" class="menu-item" onclick="mostrar_vista('meta', this)">Meta de Ahorro</button>
+                        <button type="button" class="menu-item" onclick="mostrar_vista('plan', this)">Plan Anual</button>
+                    </div>
+                    <div class="nav-grupo-titulo">Seguimiento</div>
+                    <div class="nav-lista">
+                        <button type="button" class="menu-item" onclick="mostrar_vista('avances', this)"><span>Avances</span><span class="badge">2</span></button>
+                        <button type="button" class="menu-item" onclick="mostrar_vista('comparativo', this)">Comparativo</button>
+                        <button type="button" class="menu-item" onclick="mostrar_vista('recursos', this)">Recursos</button>
+                        <button type="button" class="menu-item" onclick="mostrar_vista('reportes', this)">Reportes</button>
+                        <button type="button" class="menu-item" onclick="mostrar_vista('buzon', this)"><span>Buzón</span><span id="seguimientoBuzonBadge" class="badge">0</span></button>
+                    </div>
+                </aside>
+
+                <main class="contenido-panel">
+                    <div id="loaderDashboard" class="loader-dashboard"><div class="loader"></div></div>
+                    <div id="contenedor-vistas"></div>
+                </main>
+            </div>
+        </div>
+
+        <footer>
+            <img src="../assets/img/logo_pie.png" alt="Logo Izquierdo" class="footer-logo-izq">
+            <img src="../assets/img/pie_dir.png" alt="Logo Derecho" class="footer-logo-der">
+        </footer>
+    </div>
+
+    <!-- vistas (mismas plantillas con todas las notas originales) -->
+    <template id="vista-estadisticos">
+        <div class="panel-estadisticos">
+            <div class="vista-encabezado"><h2>Estadísticos</h2><span>Resumen operativo del inmueble</span></div>
+            <div class="barra-inmueble">
+                <div class="info-card"><h5>Dependencia</h5><span id="estDependencia">Sin información</span></div>
+                <div class="info-card"><h5>Municipio</h5><span id="estMunicipio">Sin información</span></div>
+                <div class="info-card"><h5>Inmueble / Edificios</h5><span id="estInmueble">Sin información</span></div>
+                <div class="info-card"><h5>Estado</h5><span id="estEstado">Captura local</span></div>
+            </div>
+            <div class="fila-indicadores">
+                <div class="indicador-card"><h4>Demanda Máxima</h4><div class="indicador-valor" id="estDemanda">--</div><div class="indicador-sub">Último ejercicio</div></div>
+                <div class="indicador-card"><h4>Consumo Promedio</h4><div class="indicador-valor" id="estConsumoProm">--</div><div class="indicador-sub">kWh / mes</div></div>
+                <div class="indicador-card"><h4>Costo Promedio</h4><div class="indicador-valor" id="estCostoProm">--</div><div class="indicador-sub">MXN / mes</div></div>
+                <div class="indicador-card"><h4>Consumo Anual</h4><div class="indicador-valor" id="estConsumoAnual">--</div><div class="indicador-sub">kWh / año</div></div>
+            </div>
+            <div class="fila-graficas">
+                <div class="grafica-card"><h3>Consumo Histórico Mensual</h3><canvas id="graficaConsumo"></canvas></div>
+                <div class="grafica-card"><h3>Distribución del Consumo</h3><canvas id="graficaPastel"></canvas></div>
+            </div>
+            <div class="fila-inferior">
+                <div class="grafica-card">
+                    <h3>Indicadores Relevantes</h3>
+                    <table>
+                        <tr><th>Concepto</th><th>Valor</th></tr>
+                        <tr><td>Factor de Carga</td><td id="estFactorCarga">0.84</td></tr>
+                        <tr><td>Horas Pico</td><td>18:00 - 21:00</td></tr>
+                        <tr><td>Tarifa</td><td id="estTarifa">PDBT</td></tr>
+                        <tr><td>Servicios Eléctricos</td><td id="estServicios">0</td></tr>
+                    </table>
+                </div>
+                <div class="grafica-card">
+                    <h3>Diagnóstico General</h3>
+                    <p>Con base en la información capturada, el inmueble presenta oportunidades de mejora principalmente en los sistemas de iluminación y climatización. Se recomienda priorizar acciones de sustitución tecnológica y optimización de horarios de operación para incrementar la eficiencia energética.</p>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <template id="vista-areas">
+        <div class="oportunidades">
+            <div class="vista-encabezado"><h2>Áreas de Oportunidad</h2><span>Hallazgos por sistema</span></div>
+            <div class="fila-oportunidades">
+                <div class="oportunidad-card"><div class="oportunidad-header">Iluminación</div><div class="oportunidad-body"><table><tr><td>Prioridad</td><td><span class="etiqueta-estado etiqueta-vino">Alta</span></td></tr><tr><td>Ahorro estimado</td><td>18 %</td></tr><tr><td>Retorno</td><td>1.8 años</td></tr><tr><td>Inversión</td><td>$180,000</td></tr><tr><td>Estado</td><td><span class="etiqueta-estado etiqueta-verde">Viable</span></td></tr></table></div></div>
+                <div class="oportunidad-card"><div class="oportunidad-header">Climatización</div><div class="oportunidad-body"><table><tr><td>Prioridad</td><td><span class="etiqueta-estado etiqueta-ambar">Media</span></td></tr><tr><td>Ahorro estimado</td><td>12 %</td></tr><tr><td>Retorno</td><td>3 años</td></tr><tr><td>Inversión</td><td>$350,000</td></tr><tr><td>Estado</td><td><span class="etiqueta-estado etiqueta-ambar">En análisis</span></td></tr></table></div></div>
+                <div class="oportunidad-card"><div class="oportunidad-header">Equipos Eléctricos</div><div class="oportunidad-body"><table><tr><td>Prioridad</td><td><span class="etiqueta-estado etiqueta-gris">Baja</span></td></tr><tr><td>Ahorro estimado</td><td>6 %</td></tr><tr><td>Retorno</td><td>4 años</td></tr><tr><td>Inversión</td><td>$95,000</td></tr><tr><td>Estado</td><td><span class="etiqueta-estado etiqueta-gris">Programado</span></td></tr></table></div></div>
+            </div>
+            <div class="resumen-oportunidad">
+                <h3>Resumen Ejecutivo</h3>
+                <p>Con base en la Línea Base Energética del inmueble, se identifican tres áreas prioritarias para la implementación de medidas de eficiencia energética. La sustitución del sistema de iluminación representa la mayor oportunidad de ahorro, seguida por la optimización de los sistemas de climatización y la modernización de equipos eléctricos.</p>
+                <br>
+                <div class="resumen-grid">
+                    <div class="resumen-item"><h4>Impacto Energético</h4><span>89%</span><div class="barra-progreso"><span style="width: 89%;"></span></div></div>
+                    <div class="resumen-item"><h4>Impacto Económico</h4><span>82%</span><div class="barra-progreso dorado"><span style="width: 82%;"></span></div></div>
+                    <div class="resumen-item"><h4>Prioridad Global</h4><span>Alta</span><div class="barra-progreso"><span style="width: 100%;"></span></div></div>
+                </div>
+            </div>
+            <div class="card">
+                <h3>Conclusión del Diagnóstico</h3>
+                <p>Las oportunidades detectadas permitirían reducir aproximadamente un <b>18 %</b> del consumo anual del inmueble. La intervención recomendada consiste en iniciar con el sistema de iluminación, continuar con la optimización de los equipos de climatización y finalmente implementar acciones de modernización tecnológica para equipos eléctricos.</p>
+            </div>
+        </div>
+    </template>
+
+    <template id="vista-estrategias">
+        <div class="estrategias">
+            <div class="vista-encabezado"><h2>Estrategias</h2><span>Acciones propuestas</span></div>
+            <div class="estrategia"><div class="estrategia-header"><h3>Sustitución de Luminarias LED</h3><span class="etiqueta-estado etiqueta-gris">Planeación</span></div><div class="estrategia-body"><div class="estrategia-grid"><div class="dato"><h5>Ahorro esperado</h5><span>18 %</span></div><div class="dato"><h5>Inversión</h5><span>$180,000</span></div><div class="dato"><h5>Retorno</h5><span>1.8 años</span></div><div class="dato"><h5>Responsable</h5><span>Servicios Generales</span></div></div><br><b>Avance del proyecto: 35 %</b><div class="barra-progreso"><span style="width: 35%;"></span></div></div></div>
+            <div class="estrategia"><div class="estrategia-header"><h3>Optimización del Sistema de Climatización</h3><span class="etiqueta-estado etiqueta-ambar">Análisis</span></div><div class="estrategia-body"><div class="estrategia-grid"><div class="dato"><h5>Ahorro esperado</h5><span>12 %</span></div><div class="dato"><h5>Inversión</h5><span>$350,000</span></div><div class="dato"><h5>Retorno</h5><span>3 años</span></div><div class="dato"><h5>Responsable</h5><span>Infraestructura</span></div></div><br><b>Avance del proyecto: 18 %</b><div class="barra-progreso dorado"><span style="width: 18%;"></span></div></div></div>
+            <div class="estrategia"><div class="estrategia-header"><h3>Automatización Eléctrica</h3><span class="etiqueta-estado etiqueta-gris">Programado</span></div><div class="estrategia-body"><div class="estrategia-grid"><div class="dato"><h5>Ahorro esperado</h5><span>7 %</span></div><div class="dato"><h5>Inversión</h5><span>$95,000</span></div><div class="dato"><h5>Retorno</h5><span>4 años</span></div><div class="dato"><h5>Responsable</h5><span>Mantenimiento</span></div></div><br><b>Avance del proyecto: 5 %</b><div class="barra-progreso"><span style="width: 5%;"></span></div></div></div>
+            <div class="card">
+                <h3>Resumen Estratégico</h3>
+                <p>Las estrategias propuestas fueron priorizadas considerando el impacto energético, el retorno de inversión y la viabilidad técnica del inmueble. Se recomienda iniciar con la modernización del sistema de iluminación, seguida de la optimización del sistema de climatización y, finalmente, la automatización de procesos eléctricos.</p>
+            </div>
+        </div>
+    </template>
+
+    <template id="vista-meta">
+        <div class="meta-dashboard">
+            <div class="vista-encabezado"><h2>Meta de Ahorro</h2><span>Ejercicio 2026</span></div>
+            <div class="meta-superior">
+                <div class="velocimetro-card">
+                    <h3>Cumplimiento de Meta</h3>
+                    <div class="velocimetro"><div class="velocimetro-centro"><h1>75%</h1><span>Avance</span></div></div>
+                    <br><p>El inmueble presenta un avance favorable respecto a la meta establecida.</p>
+                </div>
+                <div class="meta-resumen">
+                    <div class="meta-card"><h4>Meta de Ahorro Energético</h4><span>15 %</span></div>
+                    <div class="meta-card"><h4>Ahorro Económico</h4><span>$520,000</span></div>
+                    <div class="meta-card"><h4>Consumo Evitado</h4><span>18,500 kWh</span></div>
+                    <div class="meta-card"><h4>Reducción CO₂</h4><span>14 t</span></div>
+                </div>
+            </div>
+            <div class="meta-inferior">
+                <div class="indicador-meta"><h5>Periodo</h5><span>2026</span></div>
+                <div class="indicador-meta"><h5>Prioridad</h5><span>Alta</span></div>
+                <div class="indicador-meta"><h5>Inversión</h5><span>$625,000</span></div>
+                <div class="indicador-meta"><h5>Retorno</h5><span>2.4 años</span></div>
+            </div>
+            <div class="card">
+                <h3>Análisis de la Meta</h3>
+                <p>Con la implementación de las estrategias priorizadas, se estima alcanzar una reducción del 15% en el consumo energético anual del inmueble. Esta meta representa un ahorro económico importante y contribuye a disminuir las emisiones de gases de efecto invernadero, fortaleciendo la eficiencia energética del edificio.</p>
+            </div>
+        </div>
+    </template>
+
+    <template id="vista-plan">
+        <div class="plan-dashboard">
+            <div class="vista-encabezado"><h2>Plan Anual</h2><span>Programa de actividades</span></div>
+            <div class="plan-superior">
+                <div class="plan-kpi"><h5>Actividades</h5><span>12</span></div>
+                <div class="plan-kpi"><h5>Concluidas</h5><span>4</span></div>
+                <div class="plan-kpi"><h5>En Proceso</h5><span>3</span></div>
+                <div class="plan-kpi"><h5>Avance General</h5><span>58%</span></div>
+            </div>
+            <div class="cronograma">
+                <h3>Cronograma Anual de Actividades</h3>
+                <div class="tabla-responsive">
+                    <table>
+                        <tr><th>Actividad</th><th>Responsable</th><th>Periodo</th><th>Estado</th><th>Avance</th></tr>
+                        <tr><td>Sustitución de luminarias</td><td>Servicios Generales</td><td>Enero - Marzo</td><td><span class="etiqueta-estado etiqueta-verde">Concluido</span></td><td><div class="barra-progreso"><span style="width: 100%;"></span></div></td></tr>
+                        <tr><td>Mantenimiento HVAC</td><td>Infraestructura</td><td>Abril - Junio</td><td><span class="etiqueta-estado etiqueta-ambar">En proceso</span></td><td><div class="barra-progreso dorado"><span style="width: 65%;"></span></div></td></tr>
+                        <tr><td>Automatización</td><td>Mantenimiento</td><td>Julio - Septiembre</td><td><span class="etiqueta-estado etiqueta-gris">Programado</span></td><td><div class="barra-progreso"><span style="width: 15%;"></span></div></td></tr>
+                        <tr><td>Instalación Fotovoltaica</td><td>AEEH</td><td>Octubre - Diciembre</td><td><span class="etiqueta-estado etiqueta-gris">Programado</span></td><td><div class="barra-progreso"><span style="width: 0%;"></span></div></td></tr>
+                    </table>
+                </div>
+            </div>
+            <div class="plan-observaciones">
+                <h3>Observaciones del Plan</h3>
+                <p>El Plan Anual de Trabajo integra las acciones priorizadas derivadas del análisis energético del inmueble. Su objetivo es facilitar el seguimiento de las actividades comprometidas por la dependencia y verificar el cumplimiento de las metas establecidas en materia de eficiencia energética.</p>
+            </div>
+        </div>
+    </template>
+
+    <template id="vista-avances">
+        <div class="avances-dashboard">
+            <div class="vista-encabezado"><h2>Avances</h2><span>Seguimiento trimestral</span></div>
+            <div class="avances-kpis">
+                <div class="avance-kpi"><h5>Trimestres Concluidos</h5><span>2</span></div>
+                <div class="avance-kpi"><h5>Evidencias Cargadas</h5><span>18</span></div>
+                <div class="avance-kpi"><h5>Cumplimiento</h5><span>72%</span></div>
+                <div class="avance-kpi"><h5>Observaciones</h5><span>3</span></div>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item"><div class="timeline-punto"></div><h3>Primer Trimestre</h3><div class="timeline-grid"><div class="timeline-dato"><h6>Periodo</h6><span>Enero - Marzo</span></div><div class="timeline-dato"><h6>Estado</h6><span class="etiqueta-estado etiqueta-verde">Validado</span></div><div class="timeline-dato"><h6>Evidencias</h6><span>6 archivos</span></div><div class="timeline-dato"><h6>Avance</h6><span>100 %</span></div></div></div>
+                <div class="timeline-item"><div class="timeline-punto"></div><h3>Segundo Trimestre</h3><div class="timeline-grid"><div class="timeline-dato"><h6>Periodo</h6><span>Abril - Junio</span></div><div class="timeline-dato"><h6>Estado</h6><span class="etiqueta-estado etiqueta-ambar">En revisión</span></div><div class="timeline-dato"><h6>Evidencias</h6><span>5 archivos</span></div><div class="timeline-dato"><h6>Avance</h6><span>68 %</span></div></div></div>
+                <div class="timeline-item"><div class="timeline-punto"></div><h3>Tercer Trimestre</h3><div class="timeline-grid"><div class="timeline-dato"><h6>Periodo</h6><span>Julio - Septiembre</span></div><div class="timeline-dato"><h6>Estado</h6><span class="etiqueta-estado etiqueta-gris">Pendiente</span></div><div class="timeline-dato"><h6>Evidencias</h6><span>0 archivos</span></div><div class="timeline-dato"><h6>Avance</h6><span>0 %</span></div></div></div>
+                <div class="timeline-item"><div class="timeline-punto"></div><h3>Cuarto Trimestre</h3><div class="timeline-grid"><div class="timeline-dato"><h6>Periodo</h6><span>Octubre - Diciembre</span></div><div class="timeline-dato"><h6>Estado</h6><span class="etiqueta-estado etiqueta-gris">Pendiente</span></div><div class="timeline-dato"><h6>Evidencias</h6><span>0 archivos</span></div><div class="timeline-dato"><h6>Avance</h6><span>0 %</span></div></div></div>
+            </div>
+            <div class="card">
+                <h3>Observaciones de la Agencia Estatal de Energía</h3>
+                <p>Durante el primer trimestre se validó correctamente la documentación presentada por la dependencia. Para el segundo trimestre se recomienda complementar las evidencias fotográficas y anexar el reporte de consumo actualizado antes de concluir el proceso de validación.</p>
+            </div>
+        </div>
+    </template>
+
+    <template id="vista-recursos">
+        <div class="recursos-dashboard">
+            <div class="vista-encabezado"><h2>Recursos</h2><span>Biblioteca institucional</span></div>
+            <div class="recursos-superior">
+                <div class="recurso-kpi"><h5>Documentos</h5><span>18</span></div>
+                <div class="recurso-kpi"><h5>Manuales</h5><span>6</span></div>
+                <div class="recurso-kpi"><h5>Formatos</h5><span>9</span></div>
+                <div class="recurso-kpi"><h5>Videos</h5><span>12</span></div>
+            </div>
+            <div class="biblioteca">
+                <div class="documento"><div class="documento-info"><h4>Manual del Usuario</h4><p>Guía completa para el uso de la Plataforma Estatal de Eficiencia Energética.</p><button class="btn btn-descarga" type="button" data-recurso-btn="manual">Descargar</button></div></div>
+                <div class="documento"><div class="documento-info"><h4>Formato del Plan Anual</h4><p>Documento oficial para integrar el Programa Anual de Trabajo.</p><button class="btn btn-descarga" type="button" data-recurso-btn="plan">Descargar</button></div></div>
+                <div class="documento"><div class="documento-info"><h4>Capacitación</h4><p>Videos de apoyo para la captura y seguimiento de información.</p><button class="btn btn-vino" type="button" data-recurso-btn="capacitacion">Ver</button></div></div>
+                <div class="documento"><div class="documento-info"><h4>Normatividad</h4><p>Ley, lineamientos y criterios aplicables en materia de eficiencia energética.</p><button class="btn btn-dorado" type="button" data-recurso-btn="normatividad">Consultar</button></div></div>
+            </div>
+            <div class="card">
+                <h3>Repositorio Institucional</h3>
+                <p>En esta sección la dependencia podrá consultar la documentación oficial emitida por la Agencia Estatal de Energía de Hidalgo, incluyendo manuales, formatos, lineamientos, videos de capacitación y material técnico necesario para la correcta implementación de los proyectos de eficiencia energética.</p>
+            </div>
+        </div>
+    </template>
+
+    <template id="vista-buzon">
+        <div class="vista-encabezado"><h2>Buzón</h2><span>Mensajes institucionales</span></div>
+        <div id="seguimientoBuzonContenedor"></div>
+    </template>
+
+    <template id="vista-reportes">
+        <div class="card">
+            <div class="vista-encabezado"><h2>Reportes</h2><span>Descargas con filtros</span></div>
+            <p class="texto-ayuda" style="margin-top: 0; margin-bottom: 14px;">Exporte el expediente completo, servicios CFE, censo de carga, línea base o mensajes del buzón en Excel, CSV, PDF o JSON aplicando filtros personalizados.</p>
+            <div id="seguimientoReportesContenedor"></div>
+        </div>
+    </template>
+
+    <template id="vista-comparativo">
+        <div class="card">
+            <div class="vista-encabezado"><h2>Comparativo</h2><span>Línea Base vs Actual</span></div>
+            <canvas id="graficaComparativo" height="360"></canvas>
+        </div>
+    </template>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script src="../assets/js/seguimiento.js"></script>
+    <script src="../assets/js/core/app_security.js"></script>
+    <script src="../assets/js/core/app_services.js"></script>
+    <script src="../assets/js/core/app_state.js" defer></script>
+    <script src="../assets/js/core/app_ui.js" defer></script>
+    <script src="../assets/js/core/app_buzon.js" defer></script>
+    <script src="../assets/js/core/app_header.js" defer></script>
+    <script src="../assets/js/energia/consumo_anual.js" defer></script>
+    <script src="../assets/js/censo/censo_calculos.js" defer></script>
+    <script src="../assets/js/core/app_reports.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+</body>
+
+</html>

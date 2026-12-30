@@ -1,6 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const detector = require("../censo_duplicate_detection.js");
+const detector = require("../assets/js/censo/censo_duplicate_detection.js");
 
 const sections = [{
     id: "computo",

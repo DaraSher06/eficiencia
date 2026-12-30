@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resumen del Inmueble - Plataforma Estatal de Eficiencia Energética</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/base.css">
+    <link rel="stylesheet" href="../assets/css/components.css">
+    <link rel="stylesheet" href="../assets/css/pages/resumen_inmueble.css">
+    <link rel="stylesheet" href="../assets/css/pages/resumen_inmueble.css">
+</head>
+
+<body>
+
+    <div class="contenedor">
+
+        <header>
+
+            <div class="logos">
+                <img src="../assets/img/logos.png" alt="Logos Institucionales">
+            </div>
+
+            <div class="titulo">Plataforma Estatal de Eficiencia Energética</div>
+
+            <div class="usuario-panel">
+
+                <span id="nombreUsuario" class="usuario-nombre">
+
+                    Usuario
+
+                </span>
+
+                <button class="btn-salir" onclick="cerrar_sesion()">
+
+                    Cerrar sesión
+
+                </button>
+
+            </div>
+
+        </header>
+
+        <div class="principal" id="expedientePDF">
+
+            <div class="fondo">
+                <img src="../assets/img/fondo.png" alt="Fondo">
+            </div>
+
+            <div class="dashboard">
+
+                <!-- menu -->
+
+                <aside class="sidebar-columna">
+
+                    <div class="sidebar">
+
+                        <h3>Expediente Energético</h3>
+
+                        <ul>
+
+                            <li>
+                                <button class="menu-btn" data-module-state="perfil_usuario.html" onclick="window.location.href='perfil_usuario.html'">
+                                    Perfil del Usuario
+                                </button>
+                            </li>
+                            <li>
+                                <button class="menu-btn" data-module-state="datos_generales.html" onclick="window.location.href='datos_generales.html'">
+                                    Datos Generales y Técnicos
+                                </button>
+                            </li>
+                            <li>
+                                <button class="menu-btn" data-module-state="geolocalizacion.html" onclick="window.location.href='geolocalizacion.html'">
+                                    Geolocalización
+                                </button>
+                            </li>
+                            <li>
+                                <button class="menu-btn" data-module-state="sistema_generacion.html" onclick="window.location.href='sistema_generacion.html'">
+                                    Sistema de Generación
+                                </button>
+                            </li>
+                            <li>
+                                <button class="menu-btn" data-module-state="servicios_electricos.html" onclick="window.location.href='servicios_electricos.html'">
+                                    Servicios Eléctricos
+                                </button>
+                            </li>
+                            <li>
+                                <button class="menu-btn" data-module-state="evaluacion_sitio.html" onclick="window.location.href='evaluacion_sitio.html'">
+                                    Evaluación del Sitio
+                                </button>
+                            </li>
+                            <li>
+                                <button class="menu-btn" data-module-state="censo_carga.html" onclick="window.location.href='censo_carga.html'">
+                                    Censo de Carga
+                                </button>
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+                    <div class="sidebar">
+
+                        <h3>Accesos Rápidos</h3>
+
+                        <div class="accesos-sidebar">
+
+                            <button class="btn btn-accion-secundaria" onclick="window.location.href='linea_base.html'">
+                                Línea Base
+                            </button>
+
+                            <button class="btn btn-accion-secundaria" onclick="window.location.href='plan_trabajo.html'">
+                                Plan Anual
+                            </button>
+
+                            <button class="btn btn-accion-secundaria" onclick="window.location.href='seguimiento.html'">
+                                Seguimiento
+                            </button>
+
+                            <button class="btn btn-descarga" onclick="descargar_expediente()">
+                                Descargar Expediente
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </aside>
+
+                <!-- contenido -->
+
+                <div>
+
+                    <div class="card">
+
+                        <h3>Información General del Inmueble</h3>
+
+                        <div id="resumenFachadaSinFoto" class="inmueble-fachada-placeholder">
+                            No se ha registrado una fotografía de fachada.
+                        </div>
+                        <figure id="resumenFachada" class="inmueble-fachada" hidden>
+                            <img id="imagenResumenFachada" alt="Fachada principal del inmueble, imagen representativa">
+                            <figcaption>Imagen representativa del inmueble</figcaption>
+                        </figure>
+
+                        <div class="grid">
+
+                            <div class="campo">
+                                <label for="resumenDependencia">Dependencia / Inmueble</label>
+                                <input id="resumenDependencia" type="text" readonly class="readonly">
+                            </div>
+
+                            <div class="campo">
+                                <label for="resumenMunicipio">Municipio</label>
+                                <input id="resumenMunicipio" type="text" readonly class="readonly">
+                            </div>
+
+                            <div class="campo">
+                                <label for="resumenEdificios">Número de edificios</label>
+                                <input id="resumenEdificios" type="text" readonly class="readonly">
+                            </div>
+
+                            <div class="campo">
+                                <label for="resumenDireccion">Dirección</label>
+                                <input id="resumenDireccion" type="text" readonly class="readonly">
+                            </div>
+
+                            <div class="campo">
+                                <label for="resumenCodigoPostal">Código postal</label>
+                                <input id="resumenCodigoPostal" type="text" readonly class="readonly">
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="kpis">
+
+                        <div class="kpi">
+                            <h4>Consumo anual validado</h4>
+                            <span id="resumenConsumo">Sin información capturada</span>
+                        </div>
+
+                        <div class="kpi">
+                            <h4>Consumo por superficie</h4>
+                            <span id="resumenConsumoM2">No disponible</span>
+                        </div>
+
+                        <div class="kpi">
+                            <h4>Consumo por trabajador</h4>
+                            <span id="resumenConsumoTrabajador">No disponible</span>
+                        </div>
+
+                        <div class="kpi">
+                            <h4>Suma de importes capturados</h4>
+                            <span id="resumenImporte">Sin información capturada</span>
+                        </div>
+
+                        <div class="kpi">
+                            <h4>Demanda máxima registrada</h4>
+                            <span id="resumenDemanda">Sin información capturada</span>
+                        </div>
+
+                        <div class="kpi">
+                            <h4>Capacidad de generación capturada</h4>
+                            <span id="resumenGeneracion">Sin información capturada</span>
+                        </div>
+
+                    </div>
+                    <p id="resumenEstadoConsumoAnual" class="kpi-estado" role="status" aria-live="polite"></p>
+
+                    <div class="card">
+                        <h3>Indicadores de consumo por servicio eléctrico</h3>
+                        <div id="resumenIndicadoresServicio" class="grid" aria-live="polite"></div>
+                    </div>
+
+                    <div class="card">
+                        <h3>Censo de Carga por servicio eléctrico</h3>
+                        <div id="resumenCensoServicios" class="grid" aria-live="polite"></div>
+                        <p id="resumenCensoConsolidacion" class="kpi-estado" role="status" aria-live="polite"></p>
+                    </div>
+
+                    <div class="card">
+
+                        <h3>Estado del Expediente</h3>
+
+                        <div class="grid">
+
+                            <div class="campo">
+                                <label for="resumenEstado">Estado local</label>
+                                <input id="resumenEstado" type="text" readonly class="readonly">
+                            </div>
+
+                            <div class="campo">
+                                <label for="resumenModulos">Módulos con estado guardado</label>
+                                <input id="resumenModulos" type="text" readonly class="readonly">
+                            </div>
+
+                            <div class="campo">
+                                <label for="resumenPeriodo">Periodo energético</label>
+                                <input id="resumenPeriodo" type="text" readonly class="readonly">
+                            </div>
+
+                            <div class="campo">
+                                <label for="resumenCenso">Censo de Carga</label>
+                                <textarea id="resumenCenso" rows="3" readonly class="readonly"></textarea>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- observaciones -->
+
+            <div class="card">
+
+                <h3>Observaciones</h3>
+
+                <textarea id="observacionesExpediente" class="observaciones-textarea" placeholder="Sin observaciones capturadas."></textarea>
+
+            </div>
+
+        </div>
+
+        <footer>
+
+            <img src="../assets/img/logo_pie.png" alt="Logo Izquierdo" class="footer-logo-izq">
+
+            <img src="../assets/img/pie_dir.png" alt="Logo Derecho" class="footer-logo-der">
+
+        </footer>
+
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <script src="../assets/js/resumen_inmueble.js"></script>
+    <script src="../assets/js/core/app_security.js"></script>
+    <script src="../assets/js/core/app_services.js"></script>
+    <script src="../assets/js/core/app_state.js" defer></script>
+    <script src="../assets/js/core/app_ui.js" defer></script>
+    <script src="../assets/js/core/app_buzon.js" defer></script>
+    <script src="../assets/js/core/app_header.js" defer></script>
+    <script src="../assets/js/energia/consumo_anual.js" defer></script>
+    <script src="../assets/js/censo/censo_calculos.js" defer></script>
+
+</body>
+
+</html>

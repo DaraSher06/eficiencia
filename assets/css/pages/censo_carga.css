@@ -1,0 +1,313 @@
+/* ==========================================================================
+   Censo de Carga (pages/censo_carga.html)
+   ========================================================================== */
+
+.generacion-detalle {
+    display: none;
+}
+
+.censo-metadata {
+    display: none;
+}
+
+.censo-seccion h3 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.censo-revision-categoria {
+    margin: 0 0 14px;
+    padding: 4px 0 12px 14px;
+    border: 0;
+    border-left: 3px solid var(--aeeh-vino-borde-medio);
+    border-bottom: 1px solid #eceae7;
+    border-radius: 0;
+    background: transparent;
+    display: grid;
+    gap: 8px;
+}
+
+.censo-revision-categoria legend {
+    padding: 0 4px 0 0;
+    color: var(--aeeh-vino);
+    font-size: 12.5px;
+    font-weight: 700;
+}
+
+.censo-revision-categoria label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--aeeh-text);
+    cursor: pointer;
+}
+
+.censo-revision-categoria input[type="radio"] {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--aeeh-vino);
+    flex: 0 0 auto;
+}
+
+.censo-tabla-wrap {
+    width: 100%;
+    margin-top: 14px;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    border: 1px solid var(--aeeh-border);
+    border-radius: var(--radius-sm);
+}
+
+.censo-tabla {
+    width: 100%;
+    min-width: 860px;
+    border-collapse: collapse;
+    font-size: 13px;
+    background: var(--aeeh-surface);
+}
+
+.censo-tabla th,
+.censo-tabla td {
+    padding: 9px 10px;
+    border: 1px solid var(--aeeh-border);
+    text-align: left;
+    vertical-align: middle;
+}
+
+.censo-tabla th {
+    background: var(--aeeh-vino);
+    color: #fff;
+    font-weight: 700;
+    font-size: 12px;
+}
+
+.censo-tabla input {
+    min-width: 94px;
+    padding: 7px 9px !important;
+    font-size: 13px !important;
+}
+
+.censo-numero-entrada {
+    border-bottom: 2px solid var(--aeeh-azul) !important;
+    text-decoration: underline;
+    text-decoration-color: var(--aeeh-azul);
+    text-underline-offset: 3px;
+}
+
+.censo-calculado {
+    background: var(--aeeh-surface-muted) !important;
+    font-weight: 600;
+}
+
+.censo-total-row th,
+.censo-total-row td {
+    background: var(--aeeh-surface-alt);
+    font-weight: 700;
+    color: var(--aeeh-vino);
+}
+
+#resumenSeccionesCenso {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px 20px;
+    margin-top: 10px;
+}
+
+#resumenSeccionesCenso .card {
+    margin: 0;
+    padding: 4px 0 4px 12px;
+    border: 0;
+    border-left: 3px solid var(--aeeh-vino);
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+#resumenSeccionesCenso .card h4 {
+    margin: 0 0 4px;
+    color: var(--aeeh-vino);
+    font-size: 13.5px;
+    font-weight: 700;
+}
+
+/* ==========================================================================
+   Visor del Excel Subido (#visorExcelCenso)
+   ========================================================================== */
+
+.excel-preview-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px 18px;
+    margin-bottom: 14px;
+}
+
+.excel-preview-header h3 {
+    margin-bottom: 4px;
+    border-bottom: 0;
+    padding-bottom: 0;
+}
+
+.excel-preview-meta {
+    margin: 0;
+    color: var(--aeeh-text-muted);
+    font-size: 12.5px;
+    line-height: 1.45;
+}
+
+.excel-preview-kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 10px 0;
+    padding: 10px 0;
+    margin-bottom: 14px;
+    border-top: 1px solid #eceae7;
+    border-bottom: 1px solid #eceae7;
+}
+
+.excel-kpi {
+    padding: 2px 14px;
+    border: 0;
+    border-right: 1px solid #eceae7;
+    border-radius: 0;
+    background: transparent;
+}
+
+.excel-kpi:first-child {
+    padding-left: 0;
+}
+
+.excel-kpi:last-child {
+    border-right: 0;
+}
+
+.excel-kpi span {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--aeeh-text-muted);
+    margin-bottom: 3px;
+}
+
+.excel-kpi strong {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--aeeh-vino);
+}
+
+.excel-preview-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 14px;
+}
+
+.excel-preview-tab {
+    padding: 6px 12px;
+    border: 1px solid var(--aeeh-vino-borde);
+    border-radius: var(--radius-sm);
+    background: var(--aeeh-surface);
+    color: var(--aeeh-text-secondary);
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.excel-preview-tab:hover {
+    background: var(--aeeh-vino-suave);
+    color: var(--aeeh-vino);
+}
+
+.excel-preview-tab.activo {
+    background: var(--aeeh-vino);
+    border-color: var(--aeeh-vino);
+    color: #ffffff;
+}
+
+.excel-preview-toolbar {
+    display: grid;
+    grid-template-columns: minmax(220px, 1.5fr) minmax(180px, 1fr);
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.excel-preview-table-wrap {
+    width: 100%;
+    max-height: 420px;
+    overflow: auto;
+    margin-top: 10px;
+    border: 1px solid var(--aeeh-border);
+    border-radius: var(--radius-sm);
+}
+
+.excel-preview-table {
+    width: 100%;
+    min-width: 780px;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    background: var(--aeeh-surface);
+}
+
+.excel-preview-table th,
+.excel-preview-table td {
+    padding: 8px 10px;
+    border: 1px solid var(--aeeh-border);
+    text-align: left;
+    vertical-align: middle;
+}
+
+.excel-preview-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: var(--aeeh-vino);
+    color: #ffffff;
+    font-size: 11.5px;
+    font-weight: 700;
+}
+
+.excel-preview-table tbody tr:nth-child(even) {
+    background: var(--aeeh-surface-alt);
+}
+
+.excel-preview-table tbody tr:hover {
+    background: var(--aeeh-vino-suave);
+}
+
+.excel-badge-ok,
+.excel-badge-pendiente {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: var(--radius-sm);
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.excel-badge-ok {
+    background: var(--aeeh-verde);
+    color: #ffffff;
+}
+
+.excel-badge-pendiente {
+    background: var(--aeeh-dorado);
+    color: var(--aeeh-texto-en-dorado);
+}
+
+.excel-preview-empty {
+    text-align: center !important;
+    padding: 20px !important;
+    color: var(--aeeh-text-muted);
+}
+
+@media (max-width: 700px) {
+    .excel-preview-toolbar {
+        grid-template-columns: 1fr;
+    }
+}

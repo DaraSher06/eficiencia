@@ -1,6 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { normalizeNumericCell } = require("../censo_numeric_import.js");
+const { normalizeNumericCell } = require("../assets/js/censo/censo_numeric_import.js");
 
 const aireBtuContext = {
     optional: true,

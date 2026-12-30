@@ -1,0 +1,830 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan Anual de Trabajo - Plataforma Estatal de Eficiencia Energética</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/base.css">
+    <link rel="stylesheet" href="../assets/css/components.css">
+    <link rel="stylesheet" href="../assets/css/pages/plan_trabajo.css">
+
+    <style>
+        .pat-seccion {
+            margin-top: 1.25rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(105, 27, 49, 0.12);
+        }
+
+        .pat-seccion:first-of-type {
+            margin-top: 0.75rem;
+            padding-top: 0;
+            border-top: none;
+        }
+
+        .pat-seccion h4 {
+            margin: 0 0 0.75rem;
+            color: #691b31;
+            font-size: 1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        .pat-seccion h5 {
+            margin: 0.75rem 0 0.5rem;
+            color: #5a1c24;
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        .pat-indicadores {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .pat-indicador {
+            background: #faf7f4;
+            border: 1px solid #e4d8c3;
+            border-left: 4px solid #691b31;
+            border-radius: 10px;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+        }
+
+        .pat-indicador span {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: #5a5a5a;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        .pat-indicador strong {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #691b31;
+            line-height: 1.2;
+        }
+
+        .pat-indicador strong.pat-pendiente {
+            color: #7a6a53;
+            font-size: 1.05rem;
+        }
+
+        .pat-indicador small {
+            font-size: 0.78rem;
+            color: #666666;
+            line-height: 1.35;
+        }
+
+        .pat-indicador small.pat-pendiente {
+            color: #8a5a10;
+        }
+
+        .pat-censo-servicio {
+            background: #ffffff;
+            border: 1px solid #e5e5e5;
+            border-radius: 10px;
+            padding: 0.85rem 1rem;
+            margin-top: 0.75rem;
+        }
+
+        .pat-censo-servicio h5 {
+            margin: 0 0 0.6rem;
+            color: #691b31;
+        }
+
+        .pat-categorias {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .pat-categorias li {
+            background: #f5efe6;
+            border: 1px solid #ddc9a3;
+            color: #5a1c24;
+            padding: 0.35rem 0.7rem;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 600;
+        }
+
+        .pat-nota {
+            margin: 0.45rem 0 0.75rem;
+            font-size: 0.88rem;
+            color: #555555;
+            line-height: 1.45;
+        }
+
+        .pat-nota.pat-pendiente {
+            background: #fff8eb;
+            border: 1px solid #eed6a4;
+            border-left: 4px solid #bc955b;
+            color: #75531a;
+            padding: 0.65rem 0.85rem;
+            border-radius: 8px;
+        }
+
+        .pat-tabla-contenedor {
+            width: 100%;
+            overflow-x: auto;
+            margin-top: 0.5rem;
+        }
+
+        .tabla-plan {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.88rem;
+            background: #ffffff;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .tabla-plan thead th {
+            background: #691b31;
+            color: #ffffff;
+            font-weight: 600;
+            text-align: left;
+            padding: 0.7rem 0.85rem;
+            white-space: nowrap;
+        }
+
+        .tabla-plan tbody td {
+            padding: 0.68rem 0.85rem;
+            border-bottom: 1px solid #ececec;
+            color: #333333;
+            vertical-align: top;
+        }
+
+        .tabla-plan tbody tr:nth-child(even) {
+            background: #faf8f6;
+        }
+
+        .pat-datos-generacion {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 0.85rem;
+            margin: 0.5rem 0 0.75rem;
+        }
+
+        .pat-datos-generacion > div {
+            background: #faf7f4;
+            border: 1px solid #e4d8c3;
+            border-radius: 8px;
+            padding: 0.75rem 0.9rem;
+        }
+
+        .pat-datos-generacion dt {
+            font-size: 0.76rem;
+            font-weight: 600;
+            color: #6f7271;
+            text-transform: uppercase;
+            margin-bottom: 0.25rem;
+        }
+
+        .pat-datos-generacion dd {
+            margin: 0;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #2b2b2b;
+        }
+
+        .plan-observaciones-textarea {
+            width: 100%;
+            min-height: 110px;
+            padding: 0.75rem 0.9rem;
+            border: 1px solid #d4d4d4;
+            border-radius: 8px;
+            font-family: "Montserrat", sans-serif;
+            font-size: 0.9rem;
+            resize: vertical;
+            box-sizing: border-box;
+        }
+
+        .acciones {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            justify-content: flex-end;
+            align-items: center;
+            margin-top: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .pat-indicadores,
+            .pat-datos-generacion {
+                grid-template-columns: 1fr;
+            }
+
+            .acciones {
+                justify-content: stretch;
+            }
+
+            .acciones .btn {
+                flex: 1 1 100%;
+            }
+        }
+    </style>
+
+    <script src="../assets/js/core/app_security.js"></script>
+    <script src="../assets/js/core/app_services.js"></script>
+    <script src="../assets/js/core/app_state.js" defer></script>
+    <script src="../assets/js/core/app_ui.js" defer></script>
+    <script src="../assets/js/core/app_buzon.js" defer></script>
+    <script src="../assets/js/core/app_header.js" defer></script>
+    <script src="../assets/js/energia/consumo_anual.js" defer></script>
+    <script src="../assets/js/censo/censo_calculos.js" defer></script>
+    <script src="../assets/js/energia/linea_base_datos.js" defer></script>
+</head>
+
+<body>
+
+    <div class="contenedor">
+
+        <header>
+
+            <div class="logos">
+                <img src="../assets/img/logos.png" alt="Logos Institucionales">
+            </div>
+
+            <div class="titulo">Plataforma Estatal de Eficiencia Energética</div>
+
+            <div class="usuario-panel">
+
+                <span id="nombreUsuario" class="usuario-nombre">
+
+                    Usuario
+
+                </span>
+
+                <button class="btn-salir" onclick="cerrar_sesion()">
+
+                    Cerrar sesión
+
+                </button>
+
+            </div>
+
+        </header>
+
+        <div class="principal">
+
+            <div class="fondo">
+                <img src="../assets/img/fondo.png" alt="Fondo">
+            </div>
+
+            <div class="formulario">
+
+                <!-- datos generales del plan -->
+
+                <div class="card">
+
+                    <h3>Información del Plan Anual de Trabajo</h3>
+
+                    <div class="grid">
+
+                        <div class="campo">
+                            <label for="planDependencia">Dependencia</label>
+                            <input id="planDependencia" type="text" readonly class="readonly">
+                        </div>
+
+                        <div class="campo">
+                            <label for="planEjercicio">Ejercicio Fiscal</label>
+                            <input id="planEjercicio" type="text" value="Sin información capturada" readonly class="readonly">
+                        </div>
+
+                        <div class="campo">
+                            <label for="planInmueble">Inmueble</label>
+                            <input id="planInmueble" type="text" readonly class="readonly">
+                        </div>
+
+                        <div class="campo">
+                            <label for="planEstado">Estado del Plan</label>
+                            <input id="planEstado" type="text" value="Sin estado de revisión capturado" readonly class="readonly">
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- resumen del diagnostico energetico (pat) -->
+
+                <div class="card">
+
+                    <h3>Información del PAT: resumen del diagnóstico energético</h3>
+
+                    <section class="pat-seccion" aria-labelledby="patResultadosTitulo">
+                        <h4 id="patResultadosTitulo">Resultados del diagnóstico energético</h4>
+                        <div id="patIndicadores" class="pat-indicadores" aria-live="polite"></div>
+                        <div id="patDistribucionesCenso"></div>
+                    </section>
+
+                    <section class="pat-seccion" aria-labelledby="patServiciosTitulo">
+                        <h4 id="patServiciosTitulo">Resumen de servicios eléctricos</h4>
+                        <p id="patConteoServicios" class="pat-nota"></p>
+                        <div id="patMensajeServicios" class="pat-nota"></div>
+                        <div class="pat-tabla-contenedor">
+                            <table id="patTablaServicios" class="tabla-plan" hidden>
+                                <thead>
+                                    <tr>
+                                        <th>Servicio</th>
+                                        <th>Tipo</th>
+                                        <th>Tarifa</th>
+                                        <th>Número CFE</th>
+                                        <th>Consumo anual validado</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <section class="pat-seccion" aria-labelledby="patGeneracionTitulo">
+                        <h4 id="patGeneracionTitulo">Sistema de generación</h4>
+                        <p id="patMensajeGeneracion" class="pat-nota"></p>
+                        <dl id="patDatosGeneracion" class="pat-datos-generacion"></dl>
+                        <p id="patNotaGeneracion" class="pat-nota"></p>
+                    </section>
+
+                </div>
+
+                <!-- acciones -->
+
+                <div class="card">
+
+                    <h3>Acciones Programadas</h3>
+
+                    <button class="btn btn-accion-secundaria" onclick="agregar_accion()" style="margin-bottom:0.75rem;">
+                        + Agregar Acción
+                    </button>
+
+                    <div class="pat-tabla-contenedor">
+
+                        <table class="tabla-plan">
+
+                            <thead>
+
+                                <tr>
+                                    <th>Acción</th>
+                                    <th>Categoría</th>
+                                    <th>Responsable</th>
+                                    <th>Fecha</th>
+                                    <th>Estado</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                                <tr>
+                                    <td colspan="5">Sin acciones programadas capturadas.</td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+                <!-- metas -->
+
+                <div class="card">
+
+                    <h3>Metas Energéticas</h3>
+
+                    <div class="grid">
+
+                        <div class="campo">
+                            <label>Reducción de Consumo (%)</label>
+                            <input type="text" value="Pendiente de una Línea Base sustentada" readonly class="readonly">
+                        </div>
+
+                        <div class="campo">
+                            <label>Reducción de Demanda (%)</label>
+                            <input type="text" value="Pendiente de información suficiente" readonly class="readonly">
+                        </div>
+
+                        <div class="campo">
+                            <label>Reducción de Emisiones (tCO₂e)</label>
+                            <input type="text" value="Pendiente de información suficiente" readonly class="readonly">
+                        </div>
+
+                        <div class="campo">
+                            <label>Ahorro Económico Estimado</label>
+                            <input type="text" value="Pendiente de información suficiente" readonly class="readonly">
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- cronograma -->
+
+                <div class="card">
+
+                    <h3>Cronograma de Actividades</h3>
+
+                    <div class="pat-tabla-contenedor">
+
+                        <table class="tabla-plan">
+
+                            <thead>
+                                <tr>
+                                    <th>Actividad</th>
+                                    <th>Ene</th>
+                                    <th>Feb</th>
+                                    <th>Mar</th>
+                                    <th>Abr</th>
+                                    <th>May</th>
+                                    <th>Jun</th>
+                                    <th>Jul</th>
+                                    <th>Ago</th>
+                                    <th>Sep</th>
+                                    <th>Oct</th>
+                                    <th>Nov</th>
+                                    <th>Dic</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                <tr>
+                                    <td colspan="13">Sin actividades capturadas para calendarizar.</td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+                <!-- observaciones -->
+
+                <div class="card">
+
+                    <h3>Observaciones</h3>
+
+                    <textarea id="observacionesPlan" class="plan-observaciones-textarea" placeholder="Sin observaciones capturadas."></textarea>
+
+                </div>
+
+                <p id="estadoPlanGuardado" class="pat-nota" role="status" aria-live="polite"></p>
+
+                <!-- botones -->
+
+                <div class="acciones">
+
+                    <button class="btn" style="background:#616161;color:white;" onclick="regresar()">
+                        Regresar
+                    </button>
+
+                    <button class="btn btn-guardar" onclick="guardar()">
+                        Guardar
+                    </button>
+
+                    <button class="btn" style="background:#1565C0;color:white;" onclick="aprobar_plan()">
+                        Aprobar Plan
+                    </button>
+
+                    <button class="btn" style="background:#F57C00;color:white;" onclick="solicitar_cambios()">
+                        Solicitar Modificación
+                    </button>
+
+                    <button class="btn btn-continuar" onclick="continuar()">
+                        Continuar
+                    </button>
+
+                </div>
+
+            </div>
+        </div>
+
+        <footer>
+
+            <img src="../assets/img/logo_pie.png" alt="Logo Izquierdo" class="footer-logo-izq">
+
+            <img src="../assets/img/pie_dir.png" alt="Logo Derecho" class="footer-logo-der">
+
+        </footer>
+
+    </div>
+
+    <script>
+
+        function agregar_accion() {
+            if (window.AEEHUI?.alert) {
+                window.AEEHUI.alert("Abrir formulario para nueva acción.", {
+                    title: "Nueva acción",
+                    variant: "info"
+                });
+            } else {
+                alert("Abrir formulario para nueva acción.");
+            }
+        }
+
+        function aprobar_plan() {
+            if (window.AEEHUI?.alert) {
+                window.AEEHUI.alert("Plan aprobado correctamente.", {
+                    title: "Plan Anual de Trabajo",
+                    variant: "success"
+                });
+            } else {
+                alert("Plan aprobado correctamente.");
+            }
+        }
+
+        async function solicitar_cambios() {
+            const confirmado = window.AEEHUI?.confirm
+                ? await window.AEEHUI.confirm(
+                    "¿Desea enviar una solicitud de modificación del Plan Anual de Trabajo al Buzón Institucional?",
+                    {
+                        title: "Solicitar modificación",
+                        variant: "info",
+                        confirmText: "Enviar solicitud",
+                        cancelText: "Cancelar"
+                    }
+                )
+                : true;
+            if (!confirmado) return;
+
+            const observaciones = String(document.getElementById("observacionesPlan")?.value || "").trim();
+            const body = observaciones
+                ? `Se solicita modificación al Plan Anual de Trabajo. Observaciones: ${observaciones}`
+                : "Se solicita modificación al Plan Anual de Trabajo del inmueble.";
+
+            let created = null;
+            try {
+                created = window.AEEHBuzon?.createMessage?.({
+                    module: "Plan Anual",
+                    subject: "Solicitud de modificación del Plan Anual",
+                    body,
+                    priority: "media"
+                }) || null;
+            } catch (err) {
+                if (window.AEEHUI?.alert) {
+                    await window.AEEHUI.alert(err.message || "No fue posible registrar la solicitud.", {
+                        title: "Error al enviar solicitud",
+                        variant: "error"
+                    });
+                }
+                return;
+            }
+
+            if (created && window.AEEHUI?.confirm) {
+                const abrir_buzon = await window.AEEHUI.confirm(
+                    `Solicitud de modificación registrada con folio ${created.folio} en el Buzón Institucional.\n\nPuede consultarla en el botón "Buzón" de la barra superior o en el módulo Seguimiento.`,
+                    {
+                        title: "Solicitud enviada",
+                        variant: "success",
+                        confirmText: "Ver en el Buzón",
+                        cancelText: "Cerrar"
+                    }
+                );
+                if (abrir_buzon) {
+                    window.AEEHHeader?.openBuzonModal?.(created.id);
+                }
+            } else if (window.AEEHUI?.alert) {
+                window.AEEHUI.alert("Solicitud de modificación enviada al Buzón Institucional.", {
+                    title: "Solicitud enviada",
+                    variant: "success"
+                });
+            } else {
+                alert("Solicitud de modificación enviada.");
+            }
+        }
+
+        function regresar() {
+            guardar();
+            window.location.href = "linea_base.html";
+        }
+
+        function guardar() {
+            const guardado = window.AEEHState?.save() || false;
+            const estado = document.getElementById("estadoPlanGuardado");
+            if (estado) {
+                estado.textContent = guardado
+                    ? "Plan local conservado en esta sesión."
+                    : "No fue posible conservar el plan en esta sesión.";
+            }
+            return guardado;
+        }
+
+        function continuar() {
+            if (!guardar()) return;
+            window.location.href = "resumen_inmueble.html";
+        }
+
+        function crear_elemento_pat(tag, class_name, text) {
+            const element = document.createElement(tag);
+            if (class_name) element.className = class_name;
+            if (text !== undefined && text !== null) element.textContent = String(text);
+            return element;
+        }
+
+        function formatear_numero_pat(value) {
+            return new Intl.NumberFormat("es-MX", { maximumFractionDigits: 2 }).format(value);
+        }
+
+        function agregar_indicador_pat(container, label, value, detail, pending) {
+            const card = crear_elemento_pat("article", "pat-indicador");
+            card.appendChild(crear_elemento_pat("span", "", label));
+            card.appendChild(crear_elemento_pat("strong", pending ? "pat-pendiente" : "", value));
+            if (detail) card.appendChild(crear_elemento_pat("small", pending ? "pat-pendiente" : "", detail));
+            container.appendChild(card);
+        }
+
+        function agregar_dato_generacion_pat(container, label, value) {
+            const item = document.createElement("div");
+            item.appendChild(crear_elemento_pat("dt", "", label));
+            item.appendChild(crear_elemento_pat("dd", "", value));
+            container.appendChild(item);
+        }
+
+        function renderizar_diagnostico_pat() {
+            const estado = window.AEEHState;
+            const servicios = estado?.getModuleFields("servicios_electricos.html") || {};
+            const diagnosis = window.AEEHLineBaseData?.summarizePatDiagnosis({
+                services: servicios,
+                general: estado?.getModuleFields("datos_generales.html") || {},
+                generation: estado?.getModuleFields("sistema_generacion.html") || {},
+                identities: estado?.getModuleData("servicios_electricos.html", "identidadesServicios") || {},
+                generationAssociation: estado?.getModuleData("servicios_electricos.html", "asociacionGeneracion") || {},
+                censuses: estado?.getModuleData("censo_carga.html", "censosPorServicio") || {},
+                annualEnergy: window.AEEHAnnualEnergy,
+                censusCalculations: window.AEEHCensusCalculations
+            });
+            const indicators = document.getElementById("patIndicadores");
+            if (!diagnosis || !indicators) return;
+            indicators.replaceChildren();
+
+            const annual_text = diagnosis.annual.available
+                ? formatear_numero_pat(diagnosis.annual.consumption) + " kWh/año"
+                : "No disponible";
+            const annual_window = diagnosis.annual.available && window.AEEHAnnualEnergy?.formatearFecha
+                ? "Ventana validada: " + window.AEEHAnnualEnergy.formatearFecha(diagnosis.annual.start) +
+                    " – " + window.AEEHAnnualEnergy.formatearFecha(diagnosis.annual.end)
+                : diagnosis.annual.reason;
+            agregar_indicador_pat(indicators, "Consumo eléctrico anual", annual_text, annual_window, !diagnosis.annual.available);
+            agregar_indicador_pat(
+                indicators,
+                "Facturación eléctrica anual",
+                "No disponible",
+                diagnosis.billing.reason,
+                true
+            );
+            agregar_indicador_pat(
+                indicators,
+                "Consumo por superficie construida",
+                diagnosis.surfaceConsumption.available
+                    ? formatear_numero_pat(diagnosis.surfaceConsumption.value) + " kWh/m²/año"
+                    : "No disponible",
+                diagnosis.surfaceConsumption.available
+                    ? "Calculado con consumo anual y superficie positiva."
+                    : diagnosis.surfaceConsumption.reason,
+                !diagnosis.surfaceConsumption.available
+            );
+
+            const census_container = document.getElementById("patDistribucionesCenso");
+            census_container.replaceChildren();
+            census_container.appendChild(crear_elemento_pat("h5", "pat-seccion", "Distribución del Censo de Carga"));
+            if (!diagnosis.censusByService.length) {
+                const census_message = diagnosis.serviceCount === 0
+                    ? "No hay servicios registrados para consultar el Censo."
+                    : "Pendiente: revise la cantidad de servicios antes de consultar el Censo.";
+                census_container.appendChild(crear_elemento_pat("p", "pat-nota pat-pendiente", census_message));
+            }
+            diagnosis.censusByService.forEach(census => {
+                const block = crear_elemento_pat("div", "pat-censo-servicio");
+                const service = diagnosis.services.find(item => item.index === census.serviceIndex);
+                const title = "Servicio " + census.serviceIndex +
+                    (service?.number ? " · CFE " + service.number : "");
+                block.appendChild(crear_elemento_pat("h5", "", title));
+                if (census.available) {
+                    const list = crear_elemento_pat("ul", "pat-categorias");
+                    census.categories.forEach(category => {
+                        list.appendChild(crear_elemento_pat(
+                            "li",
+                            "",
+                            category.name + ": " + formatear_numero_pat(category.percentage) + "%"
+                        ));
+                    });
+                    block.appendChild(list);
+                } else {
+                    block.appendChild(crear_elemento_pat("p", "pat-nota pat-pendiente", census.reason));
+                }
+                census_container.appendChild(block);
+            });
+
+            const count_label = diagnosis.serviceCount === null
+                ? "Número de servicios eléctricos: no disponible; revise la captura del módulo de Servicios Eléctricos."
+                : "Servicios eléctricos registrados: " + diagnosis.serviceCount + ".";
+            document.getElementById("patConteoServicios").textContent = count_label;
+            const table = document.getElementById("patTablaServicios");
+            const table_body = table.querySelector("tbody");
+            table_body.replaceChildren();
+            table.hidden = diagnosis.services.length === 0;
+            document.getElementById("patMensajeServicios").textContent = diagnosis.services.length
+                ? ""
+                : diagnosis.serviceCount === 0
+                    ? "No hay servicios eléctricos registrados."
+                    : "No hay información suficiente para mostrar los servicios.";
+            diagnosis.services.forEach(service => {
+                const row = document.createElement("tr");
+                const values = [
+                    "Servicio " + service.index,
+                    service.type || "No capturado",
+                    service.tariff || "No capturada",
+                    service.number || "No capturado",
+                    service.annualAvailable
+                        ? formatear_numero_pat(service.annualConsumption) + " kWh/año" +
+                            (service.annualStart && service.annualEnd && window.AEEHAnnualEnergy?.formatearFecha
+                                ? " · " + window.AEEHAnnualEnergy.formatearFecha(service.annualStart) +
+                                    " – " + window.AEEHAnnualEnergy.formatearFecha(service.annualEnd)
+                                : "")
+                        : "No disponible: " + service.annualReason
+                ];
+                values.forEach(value => row.appendChild(crear_elemento_pat("td", "", value)));
+                table_body.appendChild(row);
+            });
+
+            const generation_message = document.getElementById("patMensajeGeneracion");
+            const generation_data = document.getElementById("patDatosGeneracion");
+            const generation_note = document.getElementById("patNotaGeneracion");
+            generation_data.replaceChildren();
+            generation_note.textContent = "";
+            if (diagnosis.generation.state === "not-registered") {
+                generation_message.textContent = "El inmueble no cuenta con generación propia registrada.";
+                generation_message.className = "pat-nota";
+            } else if (diagnosis.generation.state === "pending") {
+                generation_message.textContent = "Pendiente de información sobre generación propia.";
+                generation_message.className = "pat-nota pat-pendiente";
+            } else {
+                generation_message.textContent = "";
+                agregar_dato_generacion_pat(
+                    generation_data,
+                    "Tipo de sistema",
+                    diagnosis.generation.type || "Pendiente de captura"
+                );
+                if (diagnosis.generation.type === "Otro" && diagnosis.generation.otherDescription) {
+                    agregar_dato_generacion_pat(generation_data, "Descripción", diagnosis.generation.otherDescription);
+                }
+                agregar_dato_generacion_pat(
+                    generation_data,
+                    "Capacidad instalada",
+                    diagnosis.generation.installedCapacity === null
+                        ? "Pendiente de información"
+                        : formatear_numero_pat(diagnosis.generation.installedCapacity) + " kW"
+                );
+                const linked_service = diagnosis.generation.association.service;
+                const association_text = diagnosis.generation.association.status === "validated" && linked_service
+                    ? "Servicio " + linked_service.index + (linked_service.number ? " · CFE " + linked_service.number : "")
+                    : diagnosis.generation.association.status === "not-required"
+                        ? "No requerida para la modalidad registrada."
+                        : "No disponible: no se confirmó una asociación vigente con un servicio.";
+                agregar_dato_generacion_pat(generation_data, "Servicio eléctrico asociado", association_text);
+                generation_note.textContent = "No se infiere generación en kWh ni se descuenta capacidad del consumo de CFE.";
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+            const datos = window.AEEHState?.getModuleFields("datos_generales.html") || {};
+            document.getElementById("planDependencia").value = datos.dependencia || "Sin información capturada";
+            document.getElementById("planInmueble").value = datos.nombreInmueble || datos.dependencia || "Sin información capturada";
+            const nombre_usuario = window.AEEHSecurity?.getCurrentIdentity()?.displayName || "";
+            if (nombre_usuario) {
+                document.getElementById("nombreUsuario").textContent = nombre_usuario;
+            }
+            renderizar_diagnostico_pat();
+        });
+
+        function cerrar_sesion() {
+            if (window.AEEHUI?.confirmLogout) {
+                window.AEEHUI.confirmLogout("../index.html");
+                return;
+            }
+            if (confirm("¿Desea cerrar la sesión?")) {
+                window.AEEHSecurity.endLocalSession();
+                window.location.href = "../index.html";
+            }
+        }
+    </script>
+</body>
+
+</html>

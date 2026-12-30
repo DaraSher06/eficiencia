@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil del Usuario - Plataforma Estatal de Eficiencia Energética</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/base.css">
+    <link rel="stylesheet" href="../assets/css/components.css">
+    <link rel="stylesheet" href="../assets/css/pages/formularios.css">
+</head>
+
+<body>
+
+    <div class="contenedor">
+
+        <header>
+
+            <div class="logos">
+                <img src="../assets/img/logos.png" alt="Logos Institucionales">
+            </div>
+
+            <div class="titulo">Plataforma Estatal de Eficiencia Energética</div>
+
+            <div class="usuario-panel">
+
+                <span id="numeroPagina" class="page-indicator">Página 1 de 8</span>
+
+                <span id="nombreUsuario" class="usuario-nombre">
+
+                Usuario
+
+                </span>
+
+                <button class="btn-salir" onclick="cerrarSesion()">
+
+                    Cerrar sesión
+
+                </button>
+
+            </div>
+
+        </header>
+
+        <div class="principal">
+
+            <div class="fondo">
+                <img src="../assets/img/fondo.png" alt="Fondo">
+            </div>
+
+            <!-- ETAPAS -->
+
+            <div class="etapas">
+
+                <button class="etapa activa" onclick="window.location.href='perfil_usuario.html'">
+                    Perfil del Usuario
+                </button>
+
+                <button class="etapa pendiente" onclick="window.location.href='datos_generales.html'">
+                    Datos Generales
+                </button>
+
+                <button class="etapa pendiente" onclick="window.location.href='geolocalizacion.html'">
+                    Geolocalización
+                </button>
+
+                <button class="etapa pendiente" onclick="window.location.href='sistema_generacion.html'">
+                    Sistema de Generación
+                </button>
+
+                <button class="etapa pendiente" onclick="window.location.href='servicios_electricos.html'">
+                    Servicios Eléctricos
+                </button>
+
+                <button class="etapa pendiente" onclick="window.location.href='evaluacion_sitio.html'">
+                    Evaluación del Sitio
+                </button>
+
+                <button class="etapa pendiente" onclick="window.location.href='censo_carga.html'">
+                    Censo de Carga
+                </button>
+
+                <button class="etapa pendiente" onclick="window.location.href='linea_base.html'">
+                    Línea Base
+                </button>
+
+            </div>
+
+            <div class="formulario">
+
+                <!-- DATOS PERSONALES -->
+
+                <div class="card">
+
+                    <h3>Datos del Enlace</h3>
+
+                    <div class="grid">
+
+                        <div class="campo">
+                            <label for="enlaceNombre">Nombre</label>
+                            <input id="enlaceNombre" type="text" autocomplete="given-name">
+                        </div>
+
+                        <div class="campo">
+                            <label for="enlaceApellidoPaterno">Primer apellido</label>
+                            <input id="enlaceApellidoPaterno" type="text" autocomplete="family-name">
+                        </div>
+
+                        <div class="campo">
+                            <label for="enlaceApellidoMaterno">Segundo apellido</label>
+                            <input id="enlaceApellidoMaterno" type="text">
+                        </div>
+
+                        <div class="campo">
+                            <label for="enlaceCargo">Cargo</label>
+                            <input id="enlaceCargo" type="text" autocomplete="organization-title">
+                        </div>
+
+                        <div class="campo">
+                            <label for="enlaceAreaDependencia">Área o dependencia</label>
+                            <input id="enlaceAreaDependencia" type="text" autocomplete="organization">
+                        </div>
+
+                    </div>
+
+                    <fieldset style="border:0;padding:0;margin:20px 0 0;">
+                        <legend id="operadorMismoEnlaceLabel" style="margin-bottom:8px;font-weight:600;">¿El funcionario operador es la misma persona que el usuario enlace?</legend>
+                        <div role="radiogroup" aria-labelledby="operadorMismoEnlaceLabel" style="display:flex;align-items:center;gap:24px;">
+                            <label style="display:inline-flex;align-items:center;gap:8px;width:auto;margin:0;cursor:pointer;">
+                                <input id="operadorMismoEnlaceSi" type="radio" name="operadorMismoEnlace" value="si" data-app-state-ignore style="width:auto;margin:0;">
+                                Sí
+                            </label>
+                            <label style="display:inline-flex;align-items:center;gap:8px;width:auto;margin:0;cursor:pointer;">
+                                <input id="operadorMismoEnlaceNo" type="radio" name="operadorMismoEnlace" value="no" data-app-state-ignore style="width:auto;margin:0;">
+                                No
+                            </label>
+                        </div>
+                    </fieldset>
+
+                </div>
+
+                <section id="datosFuncionarioOperador" class="card" aria-labelledby="tituloFuncionarioOperador" hidden>
+                    <h3 id="tituloFuncionarioOperador">Datos del Funcionario Operador</h3>
+                    <div class="grid">
+                        <div class="campo">
+                            <label for="operadorNombreCompleto">Nombre completo</label>
+                            <input id="operadorNombreCompleto" type="text" autocomplete="name" data-app-state-ignore>
+                        </div>
+                        <div class="campo">
+                            <label for="operadorCargo">Cargo</label>
+                            <input id="operadorCargo" type="text" autocomplete="organization-title" data-app-state-ignore>
+                        </div>
+                        <div class="campo">
+                            <label for="operadorAreaDependencia">Área o dependencia</label>
+                            <input id="operadorAreaDependencia" type="text" autocomplete="organization" data-app-state-ignore>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- CONTACTO -->
+
+                <div class="card">
+
+                    <h3>Datos de Contacto</h3>
+
+                    <div class="grid">
+
+                        <div class="campo">
+                            <label for="enlaceCorreo">Correo electrónico</label>
+                            <input id="enlaceCorreo" type="email" autocomplete="email">
+                        </div>
+
+                        <div class="campo">
+                            <label for="enlaceTelefono">Teléfono</label>
+                            <input id="enlaceTelefono" type="tel" autocomplete="tel">
+                        </div>
+
+                        <div class="campo">
+                            <label for="enlaceExtension">Extensión (opcional)</label>
+                            <input id="enlaceExtension" type="text" inputmode="numeric">
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- BOTONES -->
+
+                <p id="estadoGuardadoPerfil" class="app-save-status" role="status" aria-live="polite"></p>
+
+                <div class="acciones">
+
+                    <button class="btn btn-guardar" onclick="guardar()">
+                        Guardar
+                    </button>
+
+                    <button class="btn btn-continuar" onclick="continuar()">
+                        Guardar y Continuar
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <footer>
+
+            <img src="../assets/img/logo_pie.png" alt="Logo Izquierdo" class="footer-logo-izq">
+
+            <img src="../assets/img/pie_dir.png" alt="Logo Derecho" class="footer-logo-der">
+
+        </footer>
+
+    </div>
+
+    <script src="../assets/js/data/demo_data.js"></script>
+    <script src="../assets/js/core/app_security.js"></script>
+    <script src="../assets/js/core/app_services.js"></script>
+    <script src="../assets/js/core/app_state.js" defer></script>
+    <script src="../assets/js/core/app_ui.js" defer></script>
+    <script src="../assets/js/core/app_buzon.js" defer></script>
+    <script src="../assets/js/core/app_header.js" defer></script>
+    <script src="../assets/js/perfil_usuario.js" defer></script>
+
+</body>
+
+</html>

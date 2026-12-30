@@ -1,0 +1,427 @@
+/* ==========================================================================
+   AEEH - Vista de Programas de Adscripción (Carrusel Horizontal Centrado)
+   ========================================================================== */
+
+body > .contenedor .principal {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 32px 24px;
+}
+
+.inicio {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 4px 0;
+}
+
+/* Encabezado superior institucional */
+.encabezado-programas {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    margin-bottom: 24px;
+    padding: 20px 24px;
+    background: linear-gradient(135deg, #ffffff 0%, #faf6f0 100%);
+    border: 1px solid #e6dfd5;
+    border-left: 5px solid #691B31;
+    border-radius: 6px;
+    box-shadow: 0 4px 14px rgba(31, 31, 31, 0.04);
+}
+
+.etiqueta-institucional {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #BC955B;
+}
+
+.encabezado-programas h2 {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-size: 21px;
+    font-weight: 800;
+    color: #691B31;
+    letter-spacing: 0.01em;
+}
+
+.encabezado-programas p {
+    margin: 2px 0 0;
+    font-size: 13.5px;
+    color: #6F7271;
+    max-width: 820px;
+    line-height: 1.5;
+}
+
+/* Contenedor principal del carrusel centrado */
+.carrusel-programas-contenedor {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 0 48px;
+}
+
+/* Pista horizontal en una sola línea */
+.programas {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 20px;
+    width: 100%;
+    padding: 12px 6px 18px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+
+.programas::-webkit-scrollbar {
+    display: none;
+}
+
+/* Botones laterales de navegación */
+.carrusel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1.5px solid #BC955B;
+    background: #ffffff;
+    color: #691B31;
+    font-size: 16px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(31, 31, 31, 0.12);
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
+}
+
+.carrusel-btn:hover:not(:disabled) {
+    background: #691B31;
+    color: #ffffff;
+    transform: translateY(-50%) scale(1.06);
+}
+
+.carrusel-btn:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+.carrusel-btn-prev {
+    left: 0;
+}
+
+.carrusel-btn-next {
+    right: 0;
+}
+
+/* Tarjetas dentro de la línea del carrusel (3 visibles en escritorio, centradas) */
+.programa {
+    position: relative;
+    flex: 0 0 calc((100% - 40px) / 3);
+    min-width: 290px;
+    max-width: 380px;
+    scroll-snap-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 22px 24px;
+    border-radius: 8px;
+    background: #ffffff;
+    border: 1.5px solid #e4e2df;
+    box-shadow: 0 4px 14px rgba(31, 31, 31, 0.05);
+    cursor: pointer;
+    overflow: hidden;
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+}
+
+.programa::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: #98989A;
+    transition: background 0.22s ease, height 0.22s ease;
+}
+
+.programa:hover,
+.programa:focus-visible {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 26px rgba(105, 27, 49, 0.14);
+    border-color: #BC955B;
+    outline: none;
+}
+
+.programa:hover::before,
+.programa:focus-visible::before {
+    background: linear-gradient(90deg, #BC955B 0%, #DDC9A3 100%);
+}
+
+.programa-cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.programa-icono {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    background: #f9f2f4;
+    color: #691B31;
+    border: 1px solid #edd8de;
+    transition: transform 0.22s ease, background-color 0.22s ease, color 0.22s ease;
+}
+
+.programa:hover .programa-icono {
+    transform: scale(1.06);
+    background: #691B31;
+    color: #ffffff;
+}
+
+.programa-sector {
+    padding: 4px 10px;
+    border-radius: 4px;
+    background: #f5f4f2;
+    color: #6F7271;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+}
+
+.programa-titulo {
+    margin: 0 0 10px;
+    font-size: 14.5px;
+    font-weight: 800;
+    line-height: 1.38;
+    color: #1F1F1F;
+    transition: color 0.2s ease;
+}
+
+.programa:hover .programa-titulo {
+    color: #691B31;
+}
+
+.descripcion-programa {
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.55;
+    color: #6F7271;
+    margin-bottom: 18px;
+    flex: 1 1 auto;
+    transition: color 0.2s ease;
+}
+
+.descripcion-programa.visible {
+    color: #1F1F1F;
+}
+
+.programa-pie {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 14px;
+    border-top: 1px solid #efedea;
+}
+
+.estado {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 14px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.2;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.estado.disponible {
+    background: #fdf9f3;
+    color: #691B31;
+    border: 1px solid #BC955B;
+}
+
+.programa:hover .estado.disponible {
+    background: #BC955B;
+    color: #1F1F1F;
+}
+
+.estado.solicitado {
+    background: #f3f4f6;
+    color: #6F7271;
+    border: 1px solid #d1d5db;
+}
+
+.programa-flecha {
+    font-size: 18px;
+    font-weight: 700;
+    color: #BC955B;
+    transition: transform 0.22s ease, color 0.22s ease;
+}
+
+.programa:hover .programa-flecha {
+    transform: translateX(5px);
+    color: #691B31;
+}
+
+/* ==========================================================================
+   ESTADO DESTACADO: PROGRAMA ASIGNADO AL USUARIO
+   ========================================================================== */
+
+.programa.programa-asignado {
+    background: linear-gradient(145deg, #A02142 0%, #691B31 100%);
+    border: 2px solid #BC955B;
+    box-shadow: 0 10px 24px rgba(105, 27, 49, 0.22);
+}
+
+.programa.programa-asignado::before {
+    height: 5px;
+    background: linear-gradient(90deg, #BC955B 0%, #DDC9A3 100%);
+}
+
+.programa.programa-asignado:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 32px rgba(105, 27, 49, 0.30);
+}
+
+.programa.programa-asignado .programa-icono {
+    background: rgba(255, 255, 255, 0.14);
+    color: #DDC9A3;
+    border-color: rgba(221, 201, 163, 0.35);
+}
+
+.programa.programa-asignado:hover .programa-icono {
+    background: #BC955B;
+    color: #1F1F1F;
+}
+
+.programa.programa-asignado .programa-sector {
+    background: rgba(221, 201, 163, 0.20);
+    color: #DDC9A3;
+}
+
+.programa.programa-asignado .programa-titulo {
+    color: #ffffff;
+}
+
+.programa.programa-asignado .descripcion-programa {
+    color: rgba(255, 255, 255, 0.88);
+}
+
+.programa.programa-asignado .programa-pie {
+    border-top-color: rgba(255, 255, 255, 0.16);
+}
+
+.programa.programa-asignado .estado.asignado {
+    background: #BC955B;
+    color: #1F1F1F;
+    border: 1px solid #DDC9A3;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.programa.programa-asignado:hover .estado.asignado {
+    background: #DDC9A3;
+}
+
+.programa.programa-asignado .programa-flecha {
+    color: #DDC9A3;
+}
+
+.programa.programa-asignado:hover .programa-flecha {
+    color: #ffffff;
+}
+
+/* Selección activa por clic */
+.programa.programa-seleccionado {
+    outline: 3px solid #DDC9A3;
+    outline-offset: 2px;
+}
+
+/* Puntos indicadores inferiores del carrusel */
+.carrusel-indicadores {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.carrusel-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    border: 0;
+    background: #d5cfc7;
+    cursor: pointer;
+    transition: width 0.22s ease, background-color 0.22s ease;
+}
+
+.carrusel-dot.activo {
+    width: 28px;
+    background: #691B31;
+}
+
+@media (max-width: 1024px) {
+    .programa {
+        flex: 0 0 calc((100% - 20px) / 2);
+    }
+}
+
+@media (max-width: 680px) {
+    body > .contenedor .principal {
+        padding: 16px 14px 24px;
+        align-items: flex-start;
+    }
+
+    .encabezado-programas {
+        padding: 16px;
+    }
+
+    .encabezado-programas h2 {
+        font-size: 18px;
+    }
+
+    .carrusel-programas-contenedor {
+        padding: 0 36px;
+    }
+
+    .carrusel-btn {
+        width: 32px;
+        height: 32px;
+        font-size: 14px;
+    }
+
+    .programa {
+        flex: 0 0 100%;
+        min-width: 0;
+        padding: 18px;
+    }
+}

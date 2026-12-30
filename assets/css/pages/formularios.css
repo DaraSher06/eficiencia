@@ -1,0 +1,94 @@
+/* ==========================================================================
+   formularios de etapas 1, 2, 4 y 5
+   (perfil_usuario, datos_generales, informacion_tecnica, sistema_generacion)
+   ========================================================================== */
+
+.card.acceso,
+.card.control {
+    display: none;
+}
+
+/* ==========================================================================
+   alineación de cuadrícula y campos para evitar desbordamiento horizontal
+   ========================================================================== */
+
+.formulario,
+.formulario .card {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+.formulario .card .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+    gap: 16px 20px;
+    align-items: start;
+    width: 100%;
+}
+
+.formulario .card .campo {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    width: 100%;
+}
+
+.formulario .card .campo input,
+.formulario .card .campo select,
+.formulario .card .campo textarea {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+/* ==========================================================================
+   nivelación de etiquetas y personalización del icono de ayuda (?)
+   ========================================================================== */
+
+.formulario .card .campo > label,
+.tipo-inmueble-label {
+    display: flex;
+    align-items: center;
+    min-height: 22px;
+    margin-bottom: 6px;
+}
+
+.tipo-inmueble-label {
+    width: 100%;
+}
+
+/* Los estilos del botón (?) y el globo de ayuda se unifican en components.css */
+
+.tipo-inmueble-manual {
+    display: inline-block;
+    margin-top: 8px;
+    color: var(--aeeh-azul, #691b31);
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+.tipo-inmueble-manual[hidden] {
+    display: none !important;
+}
+
+/* sistema de generación (etapa 5) */
+.generacion-detalle {
+    display: none;
+}
+
+.card-caracteristicas-especificas {
+    display: none;
+}
+
+.card-caracteristicas-especificas.activo {
+    display: block;
+}
+
+.sistema-opcion {
+    display: none;
+}
+
+.sistema-opcion.activo {
+    display: grid;
+} 

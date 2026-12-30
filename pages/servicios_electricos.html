@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servicios Eléctricos - Plataforma Estatal de Eficiencia Energética</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/base.css">
+    <link rel="stylesheet" href="../assets/css/components.css">
+    <link rel="stylesheet" href="../assets/css/pages/servicios_electricos.css">
+
+    <script src="../assets/js/core/app_security.js"></script>
+    <script src="../assets/js/core/app_services.js"></script>
+    <script src="../assets/js/core/app_state.js" defer></script>
+    <script src="../assets/js/core/recibos_indexeddb.js" defer></script>
+    <script src="../assets/js/core/app_ui.js" defer></script>
+    <script src="../assets/js/core/app_buzon.js" defer></script>
+    <script src="../assets/js/core/app_header.js" defer></script>
+</head>
+
+<body>
+
+    <div class="contenedor">
+
+        <header>
+
+            <div class="logos">
+                <img src="../assets/img/logos.png" alt="Logos Institucionales">
+            </div>
+
+            <div class="titulo">Plataforma Estatal de Eficiencia Energética</div>
+
+            <div class="usuario-panel">
+
+                <span id="numeroPagina" class="page-indicator">Página 5 de 8</span>
+
+                <span id="nombreUsuario" class="usuario-nombre">
+
+                Usuario
+
+                </span>
+
+                <button class="btn-salir" onclick="cerrarSesion()">
+
+                    Cerrar sesión
+
+                </button>
+
+            </div>
+
+        </header>
+
+        <div class="principal">
+
+            <div class="fondo">
+                <img src="../assets/img/fondo.png" alt="Fondo">
+            </div>
+
+            <!-- ETAPAS -->
+
+            <div class="etapas">
+
+                <button class="etapa completada" onclick="window.location.href='perfil_usuario.html'">
+                    Perfil del Usuario
+                </button>
+
+                <button class="etapa completada" onclick="window.location.href='datos_generales.html'">
+                    Datos Generales y Técnicos
+                </button>
+
+                <button class="etapa completada" onclick="window.location.href='geolocalizacion.html'">
+                    Geolocalización
+                </button>
+
+                <button class="etapa completada" onclick="window.location.href='sistema_generacion.html'">
+                    Sistema de Generación
+                </button>
+
+                <button class="etapa activa" onclick="window.location.href='servicios_electricos.html'">
+                    Servicios Eléctricos
+                </button>
+
+                <button class="etapa pendiente" onclick="window.location.href='evaluacion_sitio.html'">
+                    Evaluación del Sitio
+                </button>
+
+                <button class="etapa pendiente" onclick="window.location.href='censo_carga.html'">
+                    Censo de Carga
+                </button>
+
+                <button class="etapa pendiente" onclick="window.location.href='linea_base.html'">
+                    Línea Base
+                </button>
+
+            </div>
+
+            <!-- CONFIGURACIÓN DE SERVICIOS ELÉCTRICOS -->
+
+            <div class="card">
+
+                <h3>
+
+                    Servicios Eléctricos del Inmueble
+
+                </h3>
+
+                <p style="margin-bottom:20px;color:#555;line-height:1.6;">
+
+                    Indique el número total de medidores eléctricos (servicios de CFE)
+                    con los que cuenta el inmueble.
+
+                    Al generar los formularios se habilitará un apartado independiente
+                    para capturar la información de cada servicio eléctrico.
+
+                </p>
+
+                <div class="grid">
+
+                    <div class="campo">
+                        <div class="sistema-ayuda-label">
+                            <label for="cantidadMedidores">Cantidad de medidores (servicios CFE)</label>
+                            <button id="ayudaCantidadMedidoresBoton" class="sistema-ayuda-boton" type="button"
+                                data-app-state-ignore-click aria-label="Ayuda sobre cantidad de medidores o servicios CFE" aria-expanded="false"
+                                aria-controls="ayudaCantidadMedidores" aria-describedby="ayudaCantidadMedidores">?</button>
+                            <div id="ayudaCantidadMedidores" class="sistema-ayuda-tooltip" role="tooltip" hidden>
+                                Indique el número total de medidores eléctricos (servicios de CFE) con los que cuenta el inmueble. Se generará un formulario independiente para cada servicio eléctrico.
+                            </div>
+                        </div>
+                        <input type="number" id="cantidadMedidores" min="1" max="50" value="1" aria-describedby="ayudaCantidadMedidores">
+
+                    </div>
+
+                    <div class="campo">
+
+                        <label>&nbsp;</label>
+
+                        <button class="btn btn-accion-principal" style="height:48px;"
+                            onclick="generarServicios()">
+
+                            Generar Formularios
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="card asociacion-generacion-global" id="asociacionGeneracionGlobal" data-estado="" hidden>
+                <h3 id="tituloAsociacionGeneracion">Sistema de generación interconectado</h3>
+                <p id="descripcionAsociacionGeneracion">Indique cuál servicio eléctrico está conectado al sistema de generación.</p>
+                <fieldset aria-describedby="ayudaAsociacionGeneracion">
+                    <legend id="preguntaAsociacionGeneracion" class="sistema-ayuda-label">
+                        <span id="textoPreguntaAsociacionGeneracion">¿A cuál servicio eléctrico está conectado?</span>
+                        <button id="ayudaAsociacionGeneracionBoton" class="sistema-ayuda-boton" type="button"
+                            data-app-state-ignore-click aria-label="Ayuda sobre asociación del sistema de generación" aria-expanded="false"
+                            aria-controls="ayudaAsociacionGeneracion" aria-describedby="ayudaAsociacionGeneracion">?</button>
+                    </legend>
+                    <div id="ayudaAsociacionGeneracion" class="sistema-ayuda-tooltip" role="tooltip" hidden>
+                        Indique cuál servicio eléctrico está conectado al sistema de generación.
+                    </div>
+                    <div class="asociacion-generacion-opciones" id="opcionesAsociacionGeneracion"></div>
+                </fieldset>
+                <p id="estadoAsociacionGeneracionGlobal" role="status" aria-live="polite"></p>
+            </div>
+
+            <!-- FORMULARIOS DINÁMICOS -->
+
+            <div id="contenedorServicios">
+
+            </div>
+
+            <div class="card" id="panelRecibosArchivados" hidden>
+                <h3>Recibos conservados</h3>
+                <p class="texto-ayuda">
+                    Se muestran recibos de servicios o periodos inactivos de esta sesión. Permanecen vinculados a sus identidades originales y no se reasignan automáticamente.
+                </p>
+                <div id="listaRecibosArchivados"></div>
+            </div>
+
+            <div class="card" id="resultadosServicios" hidden>
+
+                <h3>
+
+                    Resultados
+
+                </h3>
+
+                <div class="grid">
+
+                    <div class="campo">
+                        <label for="resultadoConsumoAnual">Consumo anual total (kWh)</label>
+                        <input id="resultadoConsumoAnual" class="readonly" readonly value="Pendiente">
+                    </div>
+
+                    <div class="campo">
+                        <label for="resultadoConsumoPromedio">Consumo promedio anual (kWh/año)</label>
+                        <input id="resultadoConsumoPromedio" class="readonly" readonly value="Pendiente">
+                    </div>
+
+                    <div class="campo">
+                        <label for="resultadoFacturacionAnual">Facturación anual ($, pesos)</label>
+                        <input id="resultadoFacturacionAnual" class="readonly" readonly value="Pendiente">
+                    </div>
+
+                    <div class="campo">
+                        <label for="resultadoFacturacionPromedio">Facturación promedio anual ($/año, pesos/año)</label>
+                        <input id="resultadoFacturacionPromedio" class="readonly" readonly value="Pendiente">
+                    </div>
+
+                    <div class="campo">
+                        <label>Demanda máxima registrada</label>
+                        <input id="resultadoDemandaMaxima" class="readonly" readonly value="Pendiente">
+                    </div>
+
+                    <div class="campo">
+                        <label for="resultadoCapacidadGeneracion">Capacidad de generación (kW)</label>
+                        <input id="resultadoCapacidadGeneracion" class="readonly" readonly value="Pendiente">
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- RESUMEN -->
+
+            <!-- BOTONES -->
+
+            <p id="estadoGuardadoServicios" class="texto-ayuda" role="status" aria-live="polite">
+                Los cambios se conservan temporalmente en esta sesión.
+            </p>
+
+            <p class="texto-ayuda">
+                La etapa depende de Sistema de Generación. Si modifica ese módulo, revise la asociación cuando corresponda y vuelva a usar Guardar y Continuar para confirmar esta etapa.
+            </p>
+
+            <div class="acciones">
+
+                <button class="btn" style="background:#616161;color:white;" onclick="regresar()">
+                    Regresar
+                </button>
+
+                <button class="btn btn-guardar" onclick="guardar()">
+                    Guardar
+                </button>
+
+                <button class="btn btn-continuar" onclick="continuar()">
+                    Guardar y Continuar
+                </button>
+
+            </div>
+        </div>
+
+        <footer>
+
+            <img src="../assets/img/logo_pie.png" alt="Logo Izquierdo" class="footer-logo-izq">
+
+            <img src="../assets/img/pie_dir.png" alt="Logo Derecho" class="footer-logo-der">
+
+        </footer>
+
+    </div>
+
+    <script src="../assets/js/core/app_tooltip.js" defer></script>
+    <script src="../assets/js/servicios_electricos.js"></script>
+</body>
+
+</html>

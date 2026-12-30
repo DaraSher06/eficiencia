@@ -1,0 +1,249 @@
+/* ==========================================================================
+   Línea Base Energética y Gráficas (pages/linea_base.html)
+   ========================================================================== */
+
+.generacion-detalle {
+    display: none;
+}
+
+#graficaConsumoContenedor,
+.grafica-linea-base-contenedor {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    height: clamp(260px, 32vw, 380px);
+    overflow: hidden;
+}
+
+.grafica-censo-layout {
+    display: grid;
+    grid-template-columns: minmax(260px, 1fr) minmax(300px, 1fr);
+    align-items: center;
+    gap: 24px;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    min-height: 340px;
+    margin: 0;
+    overflow: visible;
+}
+
+.grafica-censo-layout[hidden] {
+    display: none !important;
+}
+
+.grafica-censo-chart {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    height: clamp(280px, 32vw, 380px);
+}
+
+.grafica-censo-leyenda {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    gap: 0;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.grafica-censo-leyenda-item {
+    display: grid;
+    grid-template-columns: 14px minmax(0, 1fr);
+    align-items: start;
+    gap: 0 10px;
+    min-width: 0;
+    padding: 9px 2px;
+    border: 0;
+    border-bottom: 1px solid #eceae7;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.grafica-censo-leyenda-item:last-child {
+    border-bottom: 0;
+}
+
+.grafica-censo-leyenda-color {
+    width: 14px;
+    height: 14px;
+    margin-top: 3px;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    border-radius: 50%;
+}
+
+.grafica-censo-leyenda-nombre {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.grafica-censo-leyenda-valores {
+    grid-column: 2;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    margin-top: 3px;
+    color: var(--aeeh-text-secondary);
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.grafica-censo-leyenda-porcentaje {
+    color: var(--aeeh-vino);
+    font-weight: 700;
+}
+
+.grafica-linea-base-contenedor canvas,
+#graficaConsumoContenedor canvas,
+#graficaConsumo {
+    display: block;
+    width: 100% !important;
+    max-width: 100%;
+    height: 100% !important;
+}
+
+.graficas-servicio-selector {
+    max-width: 620px;
+}
+
+.graficas-servicio-selector select {
+    min-height: 44px;
+}
+
+.resumen-servicios {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 14px;
+}
+
+.resumen-servicio {
+    min-width: 0;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    padding: 12px 4px 8px;
+    border: 0;
+    border-top: 2px solid var(--aeeh-border-strong);
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.resumen-servicio.total-general {
+    border: 1px solid var(--aeeh-vino-borde-medio);
+    border-top: 3px solid var(--aeeh-vino);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    background: var(--aeeh-vino-suave);
+}
+
+.resumen-servicio.total-general dl {
+    grid-template-rows: none;
+}
+
+.resumen-servicio h4 {
+    margin-bottom: 10px;
+    color: var(--aeeh-vino);
+    font-size: 15.5px;
+    font-weight: 700;
+}
+
+.resumen-servicio dl {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(8, minmax(42px, auto));
+    gap: 0;
+}
+
+.resumen-fila {
+    min-width: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+    align-items: start;
+    gap: 8px;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--aeeh-border);
+}
+
+.resumen-fila:last-child {
+    border-bottom: 0;
+}
+
+.resumen-fila dt,
+.resumen-fila dd {
+    min-width: 0;
+    margin: 0;
+    overflow-wrap: anywhere;
+    line-height: 1.35;
+}
+
+.resumen-fila dt {
+    color: var(--aeeh-text-secondary);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.resumen-fila dd {
+    text-align: right;
+    font-size: 12px;
+}
+
+.resumen-valor-principal {
+    display: block;
+    font-weight: 700;
+    color: var(--aeeh-text);
+}
+
+.resumen-valor-secundario {
+    display: block;
+    margin-top: 2px;
+    color: var(--aeeh-text-muted);
+    font-size: 10.5px;
+    font-weight: 400;
+    line-height: 1.25;
+}
+
+.resumen-fila-vacia {
+    visibility: hidden;
+    border-bottom: 0;
+}
+
+.resumen-servicios-estado {
+    margin-bottom: 14px;
+    color: var(--aeeh-text-secondary);
+}
+
+@media (max-width: 900px) {
+    .resumen-servicios {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 760px) {
+    .grafica-censo-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+        min-height: 0;
+    }
+
+    .grafica-censo-chart {
+        height: clamp(260px, 78vw, 340px);
+    }
+}
+
+@media (max-width: 600px) {
+    .resumen-servicios {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .resumen-servicio dl {
+        grid-template-rows: repeat(8, minmax(38px, auto));
+    }
+}

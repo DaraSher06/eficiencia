@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geolocalización - Plataforma Estatal de Eficiencia Energética</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="../assets/css/base.css">
+    <link rel="stylesheet" href="../assets/css/components.css">
+    <link rel="stylesheet" href="../assets/css/pages/geolocalizacion.css">
+</head>
+
+<body>
+
+    <div class="contenedor">
+
+        <header>
+
+            <div class="logos">
+                <img src="../assets/img/logos.png" alt="Logos Institucionales">
+            </div>
+
+            <div class="titulo">Plataforma Estatal de Eficiencia Energética</div>
+
+            <div class="usuario-panel">
+
+                <span id="numeroPagina" class="page-indicator">Página 3 de 8</span>
+
+                <span id="nombreUsuario" class="usuario-nombre">
+
+                    Usuario
+
+                </span>
+
+                <button class="btn-salir" onclick="cerrarSesion()">
+
+                    Cerrar sesión
+
+                </button>
+
+            </div>
+
+        </header>
+
+        <div class="principal">
+
+            <div class="fondo">
+                <img src="../assets/img/fondo.png" alt="Fondo">
+            </div>
+
+            <!-- ETAPAS -->
+
+            <div class="etapas">
+
+                <button class="etapa completada" onclick="window.location.href='perfil_usuario.html'">
+                    Perfil del Usuario
+                </button>
+
+                <button class="etapa completada" onclick="window.location.href='datos_generales.html'">
+                    Datos Generales y Técnicos
+                </button>
+
+                <button class="etapa activa" onclick="window.location.href='geolocalizacion.html'">
+                    Geolocalización
+                </button>
+
+                <button class="etapa pendiente" onclick="window.location.href='sistema_generacion.html'">
+                    Sistema de Generación
+                </button>
+
+                <button class="etapa pendiente" onclick="window.location.href='servicios_electricos.html'">
+                    Servicios Eléctricos
+                </button>
+
+                <button class="etapa pendiente" onclick="window.location.href='evaluacion_sitio.html'">
+                    Evaluación del Sitio
+                </button>
+
+                <button class="etapa pendiente" onclick="window.location.href='censo_carga.html'">
+                    Censo de Carga
+                </button>
+
+                <button class="etapa pendiente" onclick="window.location.href='linea_base.html'">
+                    Línea Base
+                </button>
+
+            </div>
+            <div class="formulario">
+
+                <!-- UBICACIÓN -->
+
+                <div class="card card-domicilio-referencia">
+
+                    <h3>Domicilio de referencia</h3>
+                    <p class="nota-domicilio-referencia">Datos capturados en Datos Generales y mostrados aquí como referencia para ubicar el inmueble.</p>
+
+                    <div class="grid domicilio-referencia-grid">
+
+                        <div class="campo">
+                            <label for="estadoInmueble">Estado</label>
+                            <input id="estadoInmueble" type="text" value="Hidalgo" readonly class="readonly">
+                        </div>
+
+                        <div class="campo">
+                            <label for="municipioInmueble">Municipio</label>
+                            <input id="municipioInmueble" type="text" readonly class="readonly">
+                        </div>
+
+                        <div class="campo campo-completo">
+                            <label for="direccionCompletaInmueble">Dirección</label>
+                            <input id="direccionCompletaInmueble" type="text" readonly class="readonly">
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- COORDENADAS -->
+
+                <div class="card">
+
+                    <h3>Coordenadas Geográficas</h3>
+
+                    <div class="grid">
+
+                        <div class="campo">
+                            <label>Latitud</label>
+                            <input type="text" id="latitud">
+                        </div>
+
+                        <div class="campo">
+                            <label>Longitud</label>
+                            <input type="text" id="longitud">
+                        </div>
+
+                    </div>
+
+                    <br>
+
+                    <button class="btn btn-accion-principal" onclick="obtenerUbicacion()">
+                        Obtener Ubicación
+                    </button>
+
+                </div>
+
+                <!-- MAPA -->
+
+                <div class="card">
+
+                    <h3>Mapa de Referencia</h3>
+
+                    <div id="mapa"></div>
+
+                </div>
+                <!-- EVIDENCIA -->
+
+                <div class="card">
+
+                    <div class="geo-ayuda-encabezado">
+                        <h3>Evidencia fotográfica de ubicación</h3>
+                        <button id="ayudaFotografiasUbicacionBoton" class="sistema-ayuda-boton" type="button"
+                            data-app-state-ignore-click aria-label="Ayuda sobre fotografías requeridas para ubicación" aria-expanded="false"
+                            aria-controls="ayudaFotografiasUbicacion" aria-describedby="ayudaFotografiasUbicacion">?</button>
+                        <div id="ayudaFotografiasUbicacion" class="sistema-ayuda-tooltip" role="tooltip" hidden>
+                            <strong>Fotografías requeridas:</strong>
+                            <ul class="geo-ayuda-fotografias-lista">
+                                <li>Fotografía frontal o de fachada del inmueble.</li>
+                                <li>Fotografía del interior donde se pueda observar el patio.</li>
+                                <li>Fotografías generales de los objetos e infraestructura que rodean el área.</li>
+                                <li>Fotografías de la infraestructura de CFE presente en el sitio.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <p class="app-photo-help">Consulte la ayuda para identificar las fotografías solicitadas.</p>
+
+                    <div class="campo app-photo-picker">
+                        <label id="etiquetaFotoFachada" for="fotoFachadaPrincipal">Agregar fotografías de evidencia</label>
+                        <input id="fotoFachadaPrincipal" type="file" accept="image/*" multiple data-app-state-ignore aria-describedby="estadoFotoFachada">
+                    </div>
+
+                    <p id="estadoFotoFachada" class="app-photo-status" role="status" aria-live="polite">No se han registrado fotografías de ubicación. Este dato es opcional.</p>
+                    <div id="vistaPreviaFotoFachada" class="app-photo-grid"></div>
+
+                </div>
+
+                <!-- BOTONES -->
+
+                <p id="estadoGuardadoUbicacion" class="app-save-status" role="status" aria-live="polite"></p>
+
+                <div class="acciones">
+
+                    <button class="btn" style="background:#616161;color:white;" onclick="regresar()">
+                        Regresar
+                    </button>
+
+                    <button class="btn btn-guardar" onclick="guardar()">
+                        Guardar
+                    </button>
+
+                    <button class="btn btn-continuar" onclick="continuar()">
+                        Guardar y Continuar
+                    </button>
+
+                </div>
+
+            </div>
+        </div>
+
+        <footer>
+
+            <img src="../assets/img/logo_pie.png" alt="Logo Izquierdo" class="footer-logo-izq">
+
+            <img src="../assets/img/pie_dir.png" alt="Logo Derecho" class="footer-logo-der">
+
+        </footer>
+
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="../assets/js/core/app_security.js"></script>
+    <script src="../assets/js/core/app_services.js"></script>
+    <script src="../assets/js/core/app_state.js" defer></script>
+    <script src="../assets/js/core/app_ui.js" defer></script>
+    <script src="../assets/js/core/app_buzon.js" defer></script>
+    <script src="../assets/js/core/app_header.js" defer></script>
+    <script src="../assets/js/core/app_tooltip.js" defer></script>
+    <script src="../assets/js/geolocalizacion.js" defer></script>
+</body>
+
+</html>

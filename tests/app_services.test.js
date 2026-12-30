@@ -7,7 +7,7 @@ const {
     AEEHServiceError,
     createInMemoryAdapter,
     createApiAdapter
-} = require("../app_services.js");
+} = require("../assets/js/core/app_services.js");
 
 function fakeServices() {
     const calls = [];
@@ -80,7 +80,7 @@ test("el adaptador API exige el contrato completo y propaga errores sin fallback
 });
 
 test("los contratos no dependen de un motor de base de datos ni realizan llamadas HTTP", () => {
-    const source = fs.readFileSync(path.join(__dirname, "..", "app_services.js"), "utf8");
+    const source = fs.readFileSync(path.join(__dirname, "..", "assets", "js", "core", "app_services.js"), "utf8");
     assert.doesNotMatch(source, /\b(fetch|XMLHttpRequest|indexedDB)\s*\(/);
     assert.doesNotMatch(source, /require\(["'](?:pg|mongodb|mysql2|sequelize|mongoose)["']\)/);
     for (const serviceName of ["auth", "users", "authorization", "expedientes", "inmuebles", "censo", "lineaBase", "media", "audit"]) {

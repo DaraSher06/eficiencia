@@ -1,0 +1,491 @@
+/* ==========================================================================
+   Servicios Eléctricos (pages/servicios_electricos.html)
+   ========================================================================== */
+
+.ayuda-texto-oculto {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.periodo-input-ayuda {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.periodo-input-ayuda .sistema-ayuda-label {
+    margin: 0;
+}
+
+.periodo-input-ayuda input {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.asociacion-generacion-global legend.sistema-ayuda-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.tabla-linea-base th .sistema-ayuda-label {
+    justify-content: center;
+    margin: 0;
+}
+
+.tabla-linea-base-scroll {
+    width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--aeeh-border);
+}
+
+.tabla-linea-base {
+    width: 100%;
+    min-width: 900px;
+    border-collapse: collapse;
+    margin-top: 0;
+    font-size: 13.5px;
+    table-layout: fixed;
+    background: var(--aeeh-surface);
+}
+
+.tabla-linea-base th,
+.tabla-linea-base td {
+    border: 1px solid var(--aeeh-border);
+    padding: 8px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.tabla-linea-base th {
+    background: var(--aeeh-vino);
+    color: #fff;
+    font-weight: 700;
+    font-size: 12.5px;
+}
+
+.tabla-linea-base td input {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 7px 9px !important;
+    border: 1px solid var(--aeeh-border-strong) !important;
+    border-radius: var(--radius-sm) !important;
+    font-size: 13px !important;
+}
+
+.selector-linea-base {
+    width: 100%;
+    max-width: 240px;
+}
+
+.tabla-linea-base th:nth-child(1),
+.tabla-linea-base td:nth-child(1) { width: 30%; }
+
+.tabla-linea-base th:nth-child(2),
+.tabla-linea-base td:nth-child(2),
+.tabla-linea-base th:nth-child(3),
+.tabla-linea-base td:nth-child(3) { width: 18%; }
+
+.tabla-linea-base th:nth-child(4),
+.tabla-linea-base td:nth-child(4) { width: 34%; }
+
+.tabla-linea-base td:nth-child(2),
+.tabla-linea-base td:nth-child(3) { vertical-align: middle; }
+
+.tabla-linea-base td:nth-child(2) input,
+.tabla-linea-base td:nth-child(3) input {
+    height: 34px;
+    padding: 5px 8px !important;
+}
+
+.periodo-captura {
+    min-width: 0;
+    text-align: left !important;
+    vertical-align: top !important;
+}
+
+.periodo-fechas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.periodo-fechas label,
+.periodo-historico-label {
+    display: block;
+    color: var(--aeeh-text-secondary);
+    font-size: 10.5px;
+    font-weight: 600;
+    line-height: 1.2;
+    margin-bottom: 2px;
+}
+
+.periodo-fechas input {
+    min-width: 0 !important;
+    height: 32px;
+    padding: 4px 6px !important;
+    font-size: 11.5px !important;
+}
+
+.periodo-calendario {
+    position: relative;
+    margin-top: 6px;
+}
+
+.periodo-calendario summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    list-style: none;
+    color: var(--aeeh-vino);
+    background: var(--aeeh-vino-suave);
+    border: 1px solid var(--aeeh-vino-borde-medio);
+    border-radius: var(--radius-sm);
+    padding: 5px 9px;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.1;
+    transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.periodo-calendario summary::-webkit-details-marker {
+    display: none;
+}
+
+.periodo-calendario summary::before {
+    content: "📅";
+    font-size: 13px;
+    line-height: 1;
+}
+
+.periodo-calendario summary:hover {
+    background: var(--aeeh-vino-tint);
+    border-color: var(--aeeh-vino);
+}
+
+.periodo-calendario summary:focus-visible {
+    outline: 3px solid rgba(21, 101, 192, 0.35);
+    outline-offset: 2px;
+}
+
+.periodo-calendario-panel {
+    position: absolute;
+    z-index: 20;
+    left: 0;
+    top: 34px;
+    width: min(540px, calc(100vw - 32px));
+    padding: 14px;
+    background: var(--aeeh-surface);
+    border: 1px solid var(--aeeh-vino-borde);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+}
+
+.calendario-controles {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+    color: #4b3439;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.calendario-controles .btn {
+    min-width: 34px;
+    min-height: 32px;
+    padding: 5px 10px;
+    border: 1px solid var(--aeeh-vino-borde-medio);
+    border-radius: var(--radius-sm);
+    background: var(--aeeh-vino-suave);
+    color: var(--aeeh-vino);
+}
+
+.calendario-controles .btn:hover {
+    background: var(--aeeh-vino-tint);
+}
+
+.calendario-meses {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.calendario-mes h4 {
+    margin: 0 0 8px;
+    color: var(--aeeh-vino);
+    text-align: center;
+    font-size: 13px;
+}
+
+.calendario-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 3px;
+}
+
+.calendario-grid span {
+    min-height: 28px;
+    display: grid;
+    place-items: center;
+    color: var(--aeeh-text-soft);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.calendario-grid button {
+    min-height: 28px;
+    padding: 3px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: #33272a;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.calendario-grid button:hover {
+    background: var(--aeeh-vino-tint);
+    border-color: var(--aeeh-vino-borde-medio);
+}
+
+.calendario-grid button.dia-seleccionado,
+.calendario-grid button.dia-en-intervalo {
+    background: #ead1d7;
+    color: #531624;
+}
+
+.calendario-grid button.dia-seleccionado {
+    background: var(--aeeh-vino);
+    color: #fff;
+    font-weight: 700;
+}
+
+.periodo-advertencia {
+    display: block;
+    min-height: 0;
+    margin-top: 4px;
+    color: #8a4b00;
+    font-size: 11px;
+    line-height: 1.25;
+}
+
+.periodo-historico {
+    margin-top: 6px;
+    padding: 6px 0 0;
+    background: transparent;
+    border-top: 1px solid #eceae7;
+    border-radius: 0;
+    font-size: 12px;
+}
+
+.recibo-periodo-cell {
+    min-width: 240px;
+    text-align: left !important;
+    vertical-align: top !important;
+}
+
+.recibo-periodo-cell input[type="file"] {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    margin: 4px 0 8px;
+    font-size: 12px !important;
+    padding: 6px 8px !important;
+}
+
+.recibo-estado {
+    margin: 4px 0;
+    color: #6b555b;
+    font-size: 12px;
+    line-height: 1.35;
+}
+
+.recibo-estado[data-estado="error"] {
+    color: var(--aeeh-rojo);
+}
+
+.recibo-estado[data-estado="guardado"] {
+    color: var(--aeeh-verde);
+}
+
+.recibo-metadatos {
+    margin: 6px 0;
+    font-size: 12px;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
+.recibo-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+}
+
+.recibo-acciones .btn,
+.recibo-acciones a {
+    min-height: 34px;
+    padding: 7px 10px;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.recibo-archivo-item {
+    margin: 0;
+    padding: 12px 0;
+    border: 0;
+    border-bottom: 1px solid #eceae7;
+    border-radius: 0;
+    background: transparent;
+}
+
+.recibo-archivo-item:last-child {
+    border-bottom: 0;
+}
+
+.recibo-archivo-item h4 {
+    margin: 0 0 6px;
+    color: var(--aeeh-vino);
+    font-size: 14px;
+}
+
+/* Badges de estado por servicio */
+.badge-servicio {
+    padding: 5px 11px;
+    border-radius: var(--radius-sm);
+    font-size: 11.5px;
+    font-weight: 700;
+    background: var(--aeeh-dorado);
+    color: var(--aeeh-texto-en-dorado);
+    transition: background-color var(--transition-fast);
+}
+
+.badge-pendiente {
+    background: var(--aeeh-rojo-badge);
+    color: #fff;
+}
+
+.badge-captura {
+    background: var(--aeeh-dorado);
+    color: var(--aeeh-texto-en-dorado);
+}
+
+.badge-completo {
+    background: var(--aeeh-verde);
+    color: #fff;
+}
+
+.servicio-acciones {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.servicio-acciones .texto-ayuda {
+    margin: 0;
+}
+
+.servicio-acciones .btn {
+    align-self: flex-end;
+}
+
+/* Asociación global con generación */
+.asociacion-generacion-global {
+    margin: 0 0 18px;
+    padding: 4px 0 14px 14px;
+    border: 0;
+    border-left: 3px solid var(--aeeh-vino);
+    border-bottom: 1px solid #eceae7;
+    border-radius: 0;
+    background: transparent;
+}
+
+.asociacion-generacion-global fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.asociacion-generacion-global legend {
+    margin-bottom: 8px;
+    color: #4b3439;
+    font-weight: 700;
+}
+
+.asociacion-generacion-opciones {
+    display: grid;
+    gap: 8px;
+}
+
+.asociacion-generacion-opciones label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    color: #4b3439;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.asociacion-generacion-opciones input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--aeeh-vino);
+    flex: 0 0 auto;
+}
+
+.asociacion-generacion-global [role="status"] {
+    display: block;
+    margin-top: 8px;
+    color: #6b555b;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.asociacion-generacion-global[data-estado="inactiva"] [role="status"],
+.asociacion-generacion-global[data-estado="historica-ambigua"] [role="status"],
+.asociacion-generacion-global[data-estado="conflicto"] [role="status"] {
+    color: #8a4b00;
+}
+
+.asociacion-generacion-global[data-estado="valida"] [role="status"],
+.asociacion-generacion-global[data-estado="valida-confirmada"] [role="status"] {
+    color: var(--aeeh-verde);
+}
+
+@media (max-width: 700px) {
+    .periodo-fechas,
+    .calendario-meses {
+        grid-template-columns: 1fr;
+    }
+
+    .periodo-calendario-panel {
+        position: fixed;
+        left: 16px;
+        right: 16px;
+        top: 20vh;
+        width: auto;
+        max-height: 70vh;
+        overflow: auto;
+    }
+
+    .acordeon-body {
+        padding: 16px 14px;
+    }
+}

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Censo de Carga - Plataforma Estatal de Eficiencia Energética</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/base.css">
+    <link rel="stylesheet" href="../assets/css/components.css">
+    <link rel="stylesheet" href="../assets/css/pages/censo_carga.css">
+</head>
+
+<body>
+
+    <div class="contenedor">
+
+        <header>
+
+            <div class="logos">
+                <img src="../assets/img/logos.png" alt="Logos Institucionales">
+            </div>
+
+            <div class="titulo">Plataforma Estatal de Eficiencia Energética</div>
+
+            <div class="usuario-panel">
+
+                <span id="numeroPagina" class="page-indicator">Página 7 de 8</span>
+
+                <span id="nombreUsuario" class="usuario-nombre">
+
+                    Usuario
+
+                </span>
+
+                <button class="btn-salir" onclick="cerrarSesion()">
+
+                    Cerrar sesión
+
+                </button>
+
+            </div>
+
+        </header>
+
+        <div class="principal">
+
+            <div class="fondo">
+                <img src="../assets/img/fondo.png" alt="Fondo">
+            </div>
+
+            <!-- ETAPAS -->
+
+            <div class="etapas">
+
+                <button class="etapa completada" onclick="window.location.href='perfil_usuario.html'">
+                    Perfil del Usuario
+                </button>
+
+                <button class="etapa completada" onclick="window.location.href='datos_generales.html'">
+                    Datos Generales y Técnicos
+                </button>
+
+                <button class="etapa completada" onclick="window.location.href='geolocalizacion.html'">
+                    Geolocalización
+                </button>
+
+                <button class="etapa completada" onclick="window.location.href='sistema_generacion.html'">
+                    Sistema de Generación
+                </button>
+
+                <button class="etapa completada" onclick="window.location.href='servicios_electricos.html'">
+                    Servicios Eléctricos
+                </button>
+
+                <button class="etapa completada" onclick="window.location.href='evaluacion_sitio.html'">
+                    Evaluación del Sitio
+                </button>
+
+                <button class="etapa activa" onclick="window.location.href='censo_carga.html'">
+                    Censo de Carga
+                </button>
+
+                <button class="etapa pendiente" onclick="window.location.href='linea_base.html'">
+                    Línea Base
+                </button>
+
+            </div>
+            <div class="formulario">
+
+                <div class="card">
+                    <h3>Censo por servicio eléctrico</h3>
+                    <div class="campo">
+                        <label for="servicioCensoSeleccionado">Servicio que se desea censar</label>
+                        <select id="servicioCensoSeleccionado" class="input-select">
+                            <option value="">Seleccione un servicio eléctrico...</option>
+                        </select>
+                    </div>
+                    <p id="estadoServicioCenso" class="texto-ayuda" role="status" aria-live="polite"></p>
+                    <div id="censosPendientesAsignacion" aria-live="polite"></div>
+                </div>
+
+                <!-- DESCARGA DE FORMATO -->
+
+                <div class="card">
+
+                    <h3>Formato Oficial de Censo de Carga</h3>
+
+                    <p style="margin-bottom:20px;">
+                        Descargue el libro oficial o cargue una copia completada. La plataforma lee las hojas del XLSX y calcula los valores a partir de datos capturados.
+                    </p>
+
+                    <button class="btn btn-descarga" onclick="descargarFormato()">
+                        Descargar Formato
+                    </button>
+
+                </div>
+
+                <!-- CARGA DE ARCHIVO -->
+
+                <div class="card">
+
+                    <h3>Carga de Archivo</h3>
+
+                    <div class="campo">
+
+                        <label for="archivoExcel">Seleccione el archivo oficial de censo de carga (.xlsx)</label>
+
+                        <input type="file" id="archivoExcel" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+
+                    </div>
+
+                    <br>
+
+                    <button id="procesarArchivoBtn" class="btn btn-accion-secundaria" onclick="procesarArchivo()">
+                        Procesar Archivo
+                    </button>
+                    <p id="estadoCenso" role="status" aria-live="polite">Sin archivo procesado.</p>
+                    <p id="detalleCenso" class="texto-ayuda"></p>
+                </div>
+
+                <div class="card" id="resultadosCenso" hidden>
+                    <h3>Resultados por sección</h3>
+                    <p id="censoServicioActivo" class="texto-ayuda" role="status" aria-live="polite"></p>
+                    <div id="resumenSeccionesCenso" class="grid"></div>
+                </div>
+
+                <section class="card" id="visorExcelCenso" hidden aria-live="polite"></section>
+
+                <div id="seccionesCenso"></div>
+
+                <div class="censo-metadata" aria-hidden="true">
+                    <input id="censoSchemaVersion" type="text" value="1">
+                    <input id="censoNombreArchivo" type="text">
+                    <input id="censoHojasProcesadas" type="text">
+                    <input id="censoPresent_iluminacion" type="text">
+                    <input id="censoRows_iluminacion" type="text">
+                    <input id="censoPresent_computo" type="text">
+                    <input id="censoRows_computo" type="text">
+                    <input id="censoPresent_fuerza" type="text">
+                    <input id="censoRows_fuerza" type="text">
+                    <input id="censoPresent_aire_ac" type="text">
+                    <input id="censoRows_aire_ac" type="text">
+                    <input id="censoPresent_electrodomesticos" type="text">
+                    <input id="censoRows_electrodomesticos" type="text">
+                    <input id="censoPresent_voz_datos" type="text">
+                    <input id="censoRows_voz_datos" type="text">
+                    <input id="censoPresent_equipos_personales" type="text">
+                    <input id="censoRows_equipos_personales" type="text">
+                    <input id="censoPresent_otros" type="text">
+                    <input id="censoRows_otros" type="text">
+                </div>
+
+                <!-- BOTONES -->
+
+                <div class="acciones">
+
+                    <button class="btn" style="background:#616161;color:white;" onclick="regresar()">
+                        Regresar
+                    </button>
+
+                    <button class="btn btn-guardar" onclick="guardar()">
+                        Guardar
+                    </button>
+
+                    <button class="btn btn-continuar" onclick="continuar()">
+                        Guardar y Continuar
+                    </button>
+
+                </div>
+
+            </div>
+        </div>
+
+        <footer>
+
+            <img src="../assets/img/logo_pie.png" alt="Logo Izquierdo" class="footer-logo-izq">
+
+            <img src="../assets/img/pie_dir.png" alt="Logo Derecho" class="footer-logo-der">
+
+        </footer>
+
+    </div>
+    <script src="../assets/js/core/app_security.js"></script>
+    <script src="../assets/js/core/app_services.js"></script>
+    <script src="../assets/js/core/app_state.js" defer></script>
+    <script src="../assets/js/core/app_ui.js" defer></script>
+    <script src="../assets/js/core/app_buzon.js" defer></script>
+    <script src="../assets/js/core/app_header.js" defer></script>
+    <script src="../assets/js/censo/censo_calculos.js" defer></script>
+    <script src="../assets/js/censo/censo_numeric_import.js" defer></script>
+    <script src="../assets/js/censo/censo_duplicate_detection.js" defer></script>
+    <script src="../assets/js/censo/censo_excel_preview.js" defer></script>
+    <script src="../assets/js/censo/censo_carga.js" defer></script>
+</body>
+
+</html>

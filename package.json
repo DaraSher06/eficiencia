@@ -1,16 +1,26 @@
 {
   "name": "aeeh",
   "version": "1.0.0",
-  "description": "��#\u0000 \u0000A\u0000E\u0000E\u0000H\u0000\r\u0000 \u0000#\u0000 \u0000A\u0000E\u0000E\u0000H\u0000\r\u0000 \u0000#\u0000 \u0000A\u0000E\u0000E\u0000H\u0000\r\u0000 \u0000",
-  "main": "app_state.js",
+  "description": "Plataforma Estatal de Eficiencia Energética - Agencia Estatal de Energía de Hidalgo (AEEH)",
+  "main": "assets/js/core/app_state.js",
+  "engines": {
+    "node": ">=20.0.0"
+  },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node --test tests/*.test.js",
+    "test:backend": "node --test backend-prototype/tests/*.test.js",
+    "test:all": "npm run test && npm run test:backend",
+    "generate:censo-prueba": "node scripts/generate_censo_prueba.js"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/sedeco38-gif/AEEH.git"
   },
-  "keywords": [],
+  "keywords": [
+    "aeeh",
+    "eficiencia-energetica",
+    "hidalgo"
+  ],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
@@ -19,7 +29,6 @@
   },
   "homepage": "https://github.com/sedeco38-gif/AEEH#readme",
   "devDependencies": {
-    "exceljs": "^4.4.0",
-    "xlsx": "^0.18.5"
+    "exceljs": "^4.4.0"
   }
 }

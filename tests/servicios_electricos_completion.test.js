@@ -4,7 +4,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
 
-const html = fs.readFileSync(path.join(__dirname, "..", "servicios_electricos.html"), "utf8");
+const html = fs.readFileSync(path.join(__dirname, "..", "pages", "servicios_electricos.html"), "utf8");
 
 function extractFunction(source, name) {
     const start = source.indexOf(`function ${name}(`);

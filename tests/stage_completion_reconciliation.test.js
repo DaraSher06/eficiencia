@@ -5,9 +5,9 @@ const vm = require("node:vm");
 const path = require("node:path");
 
 const root = path.resolve(__dirname, "..");
-const appStateSource = fs.readFileSync(path.join(root, "app_state.js"), "utf8");
-const censusSource = fs.readFileSync(path.join(root, "censo_carga.js"), "utf8");
-const baselineSource = fs.readFileSync(path.join(root, "linea_base.html"), "utf8");
+const appStateSource = fs.readFileSync(path.join(root, "assets", "js", "core", "app_state.js"), "utf8");
+const censusSource = fs.readFileSync(path.join(root, "assets", "js", "censo", "censo_carga.js"), "utf8");
+const baselineSource = fs.readFileSync(path.join(root, "pages", "linea_base.html"), "utf8");
 
 const categoryDefinitions = [
     ["iluminacion", "ILUMINACIÓN", ["cantidadLuminarios", "lamparasPorLuminario", "potenciaLamparaW", "horasSemanaLaboral", "horasFinSemana"]],

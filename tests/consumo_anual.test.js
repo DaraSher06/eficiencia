@@ -1,6 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { calcularDesdeCampos } = require("../consumo_anual.js");
+const { calcularDesdeCampos } = require("../assets/js/energia/consumo_anual.js");
 
 function isoDate(date) {
     return date.toISOString().slice(0, 10);

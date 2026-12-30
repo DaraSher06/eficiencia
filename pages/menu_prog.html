@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programas de Adscripción - Plataforma Estatal de Eficiencia Energética</title>
+    <link rel="icon" href="data:,">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/base.css">
+    <link rel="stylesheet" href="../assets/css/components.css">
+    <link rel="stylesheet" href="../assets/css/pages/menu_prog.css?v=4">
+</head>
+
+<body>
+    <div class="contenedor">
+        <header>
+
+            <div class="logos">
+                <img src="../assets/img/logos.png" alt="Logos Institucionales Hidalgo - Economía - AEEH">
+            </div>
+
+            <div class="titulo">Plataforma Estatal de Eficiencia Energética</div>
+
+            <div class="usuario-panel">
+                <span id="nombreUsuario">Usuario</span>
+                <button class="btn-salir" onclick="cerrarSesion()">Cerrar sesión</button>
+            </div>
+
+        </header>
+
+        <div class="principal">
+            <div class="fondo">
+                <img src="../assets/img/fondo.png" alt="">
+            </div>
+
+            <div class="inicio">
+
+                <div class="encabezado-programas">
+                    <span class="etiqueta-institucional">Agencia Estatal de Energía de Hidalgo</span>
+                    <h2>PROGRAMA DE ADSCRIPCIÓN</h2>
+                    <p>Seleccione su programa asignado para continuar con el diagnóstico energético o solicite inscripción a otros esquemas disponibles.</p>
+                </div>
+
+                <div class="carrusel-programas-contenedor">
+                    <button type="button" class="carrusel-btn carrusel-btn-prev" id="carruselPrev" aria-label="Programa anterior">&#10094;</button>
+
+                    <div class="programas" id="carruselProgramas">
+
+                        <div class="programa" data-programa="edificios" data-descripcion="Mejorar el desempeño energético de los edificios públicos, reduciendo el consumo y los costos de electricidad, mediante el uso eficiente de instalaciones, equipos y recursos." tabindex="0">
+                            <div class="programa-cabecera">
+                                <div class="programa-icono" aria-hidden="true">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/>
+                                        <path d="M9 9v.01"/><path d="M9 12v.01"/><path d="M9 15v.01"/><path d="M9 18v.01"/>
+                                    </svg>
+                                </div>
+                                <span class="programa-sector">Sector Público</span>
+                            </div>
+                            <h3 class="programa-titulo">PROGRAMA DE EFICIENCIA ENERGÉTICA EN EDIFICIOS PÚBLICOS ESTATALES DE HIDALGO</h3>
+                            <div class="descripcion-programa">Mejorar el desempeño energético de los edificios públicos, reduciendo el consumo y los costos de electricidad, mediante el uso eficiente de instalaciones, equipos y recursos.</div>
+                            <div class="programa-pie">
+                                <div class="estado"></div>
+                                <span class="programa-flecha" aria-hidden="true">→</span>
+                            </div>
+                        </div>
+
+                        <div class="programa" data-programa="bombeo" data-descripcion="Reducir consumo y costos mediante la optimización de equipos y operación." tabindex="0">
+                            <div class="programa-cabecera">
+                                <div class="programa-icono" aria-hidden="true">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+                                    </svg>
+                                </div>
+                                <span class="programa-sector">Infraestructura Hídrica</span>
+                            </div>
+                            <h3 class="programa-titulo">PROGRAMA DE EFICIENCIA ENERGÉTICA PARA SISTEMAS DE BOMBEO</h3>
+                            <div class="descripcion-programa">Reducir consumo y costos mediante la optimización de equipos y operación.</div>
+                            <div class="programa-pie">
+                                <div class="estado"></div>
+                                <span class="programa-flecha" aria-hidden="true">→</span>
+                            </div>
+                        </div>
+
+                        <div class="programa" data-programa="residencial" data-descripcion="Promover hogares eficientes, ahorro económico y uso responsable de la energía." tabindex="0">
+                            <div class="programa-cabecera">
+                                <div class="programa-icono" aria-hidden="true">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                                        <polyline points="9 22 9 12 15 12 15 22"/>
+                                    </svg>
+                                </div>
+                                <span class="programa-sector">Sector Hogar</span>
+                            </div>
+                            <h3 class="programa-titulo">EFICIENCIA ENERGÉTICA EN EL SECTOR RESIDENCIAL</h3>
+                            <div class="descripcion-programa">Promover hogares eficientes, ahorro económico y uso responsable de la energía.</div>
+                            <div class="programa-pie">
+                                <div class="estado"></div>
+                                <span class="programa-flecha" aria-hidden="true">→</span>
+                            </div>
+                        </div>
+
+                        <div class="programa" data-programa="comercial" data-descripcion="Reducir costos de operación mediante tecnologías y prácticas eficientes." tabindex="0">
+                            <div class="programa-cabecera">
+                                <div class="programa-icono" aria-hidden="true">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+                                        <line x1="3" y1="6" x2="21" y2="6"/>
+                                        <path d="M16 10a4 4 0 0 1-8 0"/>
+                                    </svg>
+                                </div>
+                                <span class="programa-sector">Comercio y Servicios</span>
+                            </div>
+                            <h3 class="programa-titulo">EFICIENCIA ENERGÉTICA EN EL SECTOR COMERCIAL</h3>
+                            <div class="descripcion-programa">Reducir costos de operación mediante tecnologías y prácticas eficientes.</div>
+                            <div class="programa-pie">
+                                <div class="estado"></div>
+                                <span class="programa-flecha" aria-hidden="true">→</span>
+                            </div>
+                        </div>
+
+                        <div class="programa" data-programa="industrial" data-descripcion="Mejorar la competitividad mediante procesos y tecnologías de mayor eficiencia." tabindex="0">
+                            <div class="programa-cabecera">
+                                <div class="programa-icono" aria-hidden="true">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/>
+                                    </svg>
+                                </div>
+                                <span class="programa-sector">Sector Productivo</span>
+                            </div>
+                            <h3 class="programa-titulo">EFICIENCIA ENERGÉTICA EN EL SECTOR INDUSTRIAL</h3>
+                            <div class="descripcion-programa">Mejorar la competitividad mediante procesos y tecnologías de mayor eficiencia.</div>
+                            <div class="programa-pie">
+                                <div class="estado"></div>
+                                <span class="programa-flecha" aria-hidden="true">→</span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <button type="button" class="carrusel-btn carrusel-btn-next" id="carruselNext" aria-label="Siguiente programa">&#10095;</button>
+                </div>
+
+                <div class="carrusel-indicadores" id="carruselIndicadores" aria-label="Indicadores de programas"></div>
+
+            </div>
+
+        </div>
+
+        <footer>
+
+            <img src="../assets/img/logo_pie.png" class="footer-logo-izq" alt="Gobierno del Estado de Hidalgo">
+
+            <img src="../assets/img/pie_dir.png" class="footer-logo-der" alt="Dirección AEEH">
+
+        </footer>
+    </div>
+
+    <script src="../assets/js/core/app_security.js"></script>
+    <script src="../assets/js/core/app_services.js"></script>
+    <script src="../assets/js/core/app_state.js" defer></script>
+    <script src="../assets/js/core/app_ui.js" defer></script>
+    <script src="../assets/js/core/app_buzon.js" defer></script>
+    <script src="../assets/js/core/app_header.js" defer></script>
+    <script src="../assets/js/menu_prog.js?v=4" defer></script>
+</body>
+
+</html>
